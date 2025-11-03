@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/navbar"
 import Hero from "@/components/hero"
+import { Footer } from "@/components/footer"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 
 export default function AboutPage() {
@@ -189,12 +190,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Footer */}
-        <footer className="bg-background border-t border-border py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-muted-foreground">
-            <p>&copy; 2025 Kenya Internship and Attachment Association. All rights reserved.</p>
-          </div>
-        </footer>
+        <Footer />
       </main>
     </>
   )

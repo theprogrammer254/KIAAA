@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Footer } from "@/components/footer"
 import Link from "next/link"
 
 export default function SignUpSuccessPage() {
@@ -22,6 +23,8 @@ export default function SignUpSuccessPage() {
           </CardContent>
         </Card>
       </div>
+
+      <Footer />
     </div>
   )
 }

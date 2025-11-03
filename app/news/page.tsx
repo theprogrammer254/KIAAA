@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/client"
 import { Navbar } from "@/components/navbar"
 import Hero from "@/components/hero"
 import { Input } from "@/components/ui/input"
+import { Footer } from "@/components/footer"
 import { Card, CardContent } from "@/components/ui/card"
 import Link from "next/link"
 import { useEffect, useState } from "react"
@@ -158,12 +159,7 @@ export default function NewsPage() {
           </div>
         </section>
 
-        {/* Footer */}
-        <footer className="bg-background border-t border-border py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-muted-foreground">
-            <p>&copy; 2025 Kenya Internship and Attachment Association. All rights reserved.</p>
-          </div>
-        </footer>
+        <Footer />
       </main>
     </>
   )
