@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/client"
 import { Navbar } from "@/components/navbar"
 import { Button } from "@/components/ui/button"
+import { Footer } from "@/components/footer"
 import { useParams, useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
@@ -176,11 +177,7 @@ export default function EventDetailPage() {
           </div>
         </section>
 
-        <footer className="bg-background border-t border-border py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-muted-foreground">
-            <p>&copy; 2025 Kenya Internship and Attachment Association. All rights reserved.</p>
-          </div>
-        </footer>
+        <Footer />
       </main>
     </>
   )
