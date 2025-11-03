@@ -74,8 +74,8 @@ export default function NewsPage() {
       <main>
         <Hero
           title="News & Blog"
-          subtitle="Stay updated with the latest from KIAAA - industry insights, success stories, and announcements"
-          bgClass="bg-gradient-to-r from-coffee-brown via-dark-indigo to-coffee-brown"
+          subtitle="Stay updated with the latest from KIAAA"
+          bgClass="bg-gradient-to-r from-amber-800 to-orange-900"
         />
 
         {/* Search and Filter */}

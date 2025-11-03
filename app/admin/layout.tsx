@@ -1,6 +1,7 @@
 import type React from "react"
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
+import { AdminSidebar } from "@/components/admin/sidebar"
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient()
@@ -20,5 +21,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     redirect("/")
   }
 
-  return <>{children}</>
+  return (
+    <div className="flex h-screen bg-slate-50 overflow-hidden">
+      <AdminSidebar />
+      <main className="flex-1 overflow-y-auto lg:ml-72">
+        <div className="p-4 lg:p-8">
+          {children}
+        </div>
+      </main>
+    </div>
+  )
 }

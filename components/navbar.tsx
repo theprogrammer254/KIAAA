@@ -40,15 +40,15 @@ export function Navbar() {
   ]
 
   return (
-    <nav className="border-b border-border bg-background/95 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+    <nav className="border-b border-gray-200 bg-white/95 backdrop-blur-md sticky top-0 z-50 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-14 sm:h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center shadow-md group-hover:shadow-lg transition-all">
-              <span className="text-white font-bold text-lg">K</span>
+            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg sm:rounded-xl flex items-center justify-center shadow-md group-hover:shadow-lg transition-all">
+              <span className="text-white font-bold text-base sm:text-lg">K</span>
             </div>
-            <span className="font-bold text-xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent hidden sm:inline">
+            <span className="font-bold text-lg sm:text-xl text-gray-900 hidden sm:inline">
               KIAAA
             </span>
           </Link>
@@ -59,8 +59,8 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-4 py-2 text-sm font-medium rounded-lg transition-all hover:bg-primary/10 hover:text-primary ${
-                  pathname === link.href ? "bg-primary/10 text-primary" : "text-muted-foreground"
+                className={`px-3 lg:px-4 py-2 text-sm font-medium rounded-lg transition-all hover:bg-blue-50 hover:text-blue-600 ${
+                  pathname === link.href ? "bg-blue-50 text-blue-600" : "text-gray-600"
                 }`}
               >
                 {link.label}
@@ -69,29 +69,29 @@ export function Navbar() {
           </div>
 
           {/* Desktop Auth Buttons */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-2 lg:gap-3">
             {!isLoading && (
               <>
                 {user ? (
                   <>
                     <Link href="/dashboard">
-                      <Button variant="outline" size="sm" className="font-medium">
+                      <Button variant="outline" size="sm" className="font-medium border-gray-300 text-gray-700 hover:bg-gray-50">
                         Dashboard
                       </Button>
                     </Link>
-                    <Button size="sm" onClick={handleLogout} variant="ghost" className="font-medium">
+                    <Button size="sm" onClick={handleLogout} variant="ghost" className="font-medium text-gray-700 hover:bg-gray-100">
                       Logout
                     </Button>
                   </>
                 ) : (
                   <>
                     <Link href="/auth/login">
-                      <Button variant="outline" size="sm" className="font-medium">
+                      <Button variant="outline" size="sm" className="font-medium border-gray-300 text-gray-700 hover:bg-gray-50">
                         Login
                       </Button>
                     </Link>
                     <Link href="/auth/sign-up">
-                      <Button size="sm" className="font-medium bg-gradient-to-r from-primary to-secondary hover:opacity-90">
+                      <Button size="sm" className="font-medium bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white">
                         Sign Up
                       </Button>
                     </Link>
@@ -103,12 +103,12 @@ export function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 rounded-lg hover:bg-muted transition-colors"
+            className="md:hidden p-1.5 sm:p-2 rounded-lg hover:bg-gray-100 transition-colors text-gray-700"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
             <svg
-              className="w-6 h-6"
+              className="w-5 h-5 sm:w-6 sm:h-6"
               fill="none"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -127,15 +127,15 @@ export function Navbar() {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-border animate-fadeIn">
-            <div className="flex flex-col space-y-2">
+          <div className="md:hidden py-3 sm:py-4 border-t border-gray-200 animate-fadeIn bg-white">
+            <div className="flex flex-col space-y-1 sm:space-y-2">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`px-4 py-3 text-sm font-medium rounded-lg transition-all hover:bg-primary/10 hover:text-primary ${
-                    pathname === link.href ? "bg-primary/10 text-primary" : "text-muted-foreground"
+                  className={`px-3 sm:px-4 py-2.5 sm:py-3 text-sm font-medium rounded-lg transition-all hover:bg-blue-50 hover:text-blue-600 ${
+                    pathname === link.href ? "bg-blue-50 text-blue-600" : "text-gray-600"
                   }`}
                 >
                   {link.label}
@@ -143,27 +143,27 @@ export function Navbar() {
               ))}
               
               {!isLoading && (
-                <div className="pt-4 border-t border-border flex flex-col gap-2">
+                <div className="pt-3 sm:pt-4 border-t border-gray-200 flex flex-col gap-2 mt-2">
                   {user ? (
                     <>
                       <Link href="/dashboard" onClick={() => setIsMobileMenuOpen(false)}>
-                        <Button variant="outline" className="w-full font-medium">
+                        <Button variant="outline" className="w-full font-medium border-gray-300 text-gray-700 hover:bg-gray-50">
                           Dashboard
                         </Button>
                       </Link>
-                      <Button onClick={handleLogout} variant="ghost" className="w-full font-medium">
+                      <Button onClick={handleLogout} variant="ghost" className="w-full font-medium text-gray-700 hover:bg-gray-100">
                         Logout
                       </Button>
                     </>
                   ) : (
                     <>
                       <Link href="/auth/login" onClick={() => setIsMobileMenuOpen(false)}>
-                        <Button variant="outline" className="w-full font-medium">
+                        <Button variant="outline" className="w-full font-medium border-gray-300 text-gray-700 hover:bg-gray-50">
                           Login
                         </Button>
                       </Link>
                       <Link href="/auth/sign-up" onClick={() => setIsMobileMenuOpen(false)}>
-                        <Button className="w-full font-medium bg-gradient-to-r from-primary to-secondary hover:opacity-90">
+                        <Button className="w-full font-medium bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white">
                           Sign Up
                         </Button>
                       </Link>

@@ -10,7 +10,7 @@ export default function AboutPage() {
         <Hero
           title="About KIAAA"
           subtitle="Empowering the next generation of professionals through meaningful opportunities and community support"
-          bgClass="bg-gradient-to-r from-coffee-brown to-dark-indigo"
+          bgClass="bg-gradient-to-r from-amber-800 to-orange-900"
         />
 
         {/* Mission Section */}
@@ -93,31 +93,19 @@ export default function AboutPage() {
                 Numbers that showcase our commitment to empowering Kenya's future workforce
               </p>
             </div>
-            <div className="grid md:grid-cols-4 gap-8">
+            <div className="grid md:grid-cols-2 gap-8">
               {[
                 { 
-                  number: "5,000+", 
+                  number: "300+", 
                   label: "Active Members",
                   icon: "👥",
                   color: "from-blue-500 to-cyan-500"
                 },
                 { 
-                  number: "500+", 
+                  number: "30+", 
                   label: "Opportunities Posted",
                   icon: "💼",
                   color: "from-purple-500 to-pink-500"
-                },
-                { 
-                  number: "100+", 
-                  label: "Partner Companies",
-                  icon: "🏢",
-                  color: "from-orange-500 to-red-500"
-                },
-                { 
-                  number: "2,000+", 
-                  label: "Successful Placements",
-                  icon: "🎉",
-                  color: "from-green-500 to-emerald-500"
                 },
               ].map((stat, index) => (
                 <Card key={index} className="text-center hover:shadow-2xl transition-all hover:-translate-y-2 group">
@@ -143,30 +131,18 @@ export default function AboutPage() {
               <div className="inline-flex items-center justify-center p-2 bg-primary/10 rounded-xl">
                 <span className="text-primary text-sm font-semibold px-3 py-1">Our Team</span>
               </div>
-              <h2 className="text-4xl md:text-5xl font-bold">Leadership Team</h2>
+              <h2 className="text-4xl md:text-5xl font-bold">Meet Our Founder</h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Meet the passionate individuals driving KIAAA's mission forward
+                Meet the visionary leader driving KIAAA's mission forward
               </p>
             </div>
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-1 gap-8 max-w-md mx-auto">
               {[
-                { 
-                  name: "Jane Kipchoge", 
-                  role: "Executive Director",
-                  bio: "Leading KIAAA's strategic vision and partnerships",
+                {
+                  name: "Polycarp Orenda",
+                  role: "Founder and Managing Director",
+                  bio: "Polycarp Orenda is the visionary Founder and Managing Director of KIAAA, dedicated to bridging the gap between talented youth and meaningful career opportunities in Kenya. As CEO of Aniwise, he drives innovative community solutions that create lasting positive impact. With strong backing and a passion for empowerment, Polycarp combines strategic leadership with hands-on commitment to transform lives through education, mentorship, and professional development initiatives.",
                   gradient: "from-blue-500 to-cyan-500"
-                },
-                { 
-                  name: "David Mwangi", 
-                  role: "Operations Manager",
-                  bio: "Ensuring smooth operations and member experience",
-                  gradient: "from-purple-500 to-pink-500"
-                },
-                { 
-                  name: "Sarah Omondi", 
-                  role: "Community Lead",
-                  bio: "Building and nurturing our vibrant community",
-                  gradient: "from-orange-500 to-red-500"
                 },
               ].map((member, index) => (
                 <Card key={index} className="text-center hover:shadow-2xl transition-all hover:-translate-y-2 group">
@@ -198,7 +174,7 @@ export default function AboutPage() {
               <a href="/auth/sign-up">
                 <Card className="inline-block bg-white hover:shadow-2xl transition-all hover:scale-105 cursor-pointer">
                   <CardContent className="px-8 py-6">
-                    <p className="font-bold text-lg text-primary">Get Started Free</p>
+                    <p className="font-bold text-lg text-primary">Get Started</p>
                   </CardContent>
                 </Card>
               </a>

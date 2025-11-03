@@ -1,37 +1,62 @@
 "use client"
 
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { createClient } from "@/lib/supabase/client"
-import { Button } from "@/components/ui/button"
-import Link from "next/link"
-import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
+interface DashboardStats {
+  totalUsers: number
+  totalOpportunities: number
+  totalApplications: number
+  totalEvents: number
+  recentApplications: any[]
+  recentUsers: any[]
+}
+
 export default function AdminDashboard() {
-  const [stats, setStats] = useState({
-    opportunities: 0,
-    events: 0,
-    applications: 0,
-    members: 0,
+  const [stats, setStats] = useState<DashboardStats>({
+    totalUsers: 0,
+    totalOpportunities: 0,
+    totalApplications: 0,
+    totalEvents: 0,
+    recentApplications: [],
+    recentUsers: [],
   })
   const [isLoading, setIsLoading] = useState(true)
-  const router = useRouter()
 
   useEffect(() => {
     const fetchStats = async () => {
       const supabase = createClient()
 
-      const [oppCount, eventCount, appCount, memberCount] = await Promise.all([
-        supabase.from("opportunities").select("*", { count: "exact", head: true }),
-        supabase.from("events").select("*", { count: "exact", head: true }),
-        supabase.from("applications").select("*", { count: "exact", head: true }),
+      // Fetch counts
+      const [usersResult, oppsResult, appsResult, eventsResult] = await Promise.all([
         supabase.from("profiles").select("*", { count: "exact", head: true }),
+        supabase.from("opportunities").select("*", { count: "exact", head: true }),
+        supabase.from("applications").select("*", { count: "exact", head: true }),
+        supabase.from("events").select("*", { count: "exact", head: true }),
+      ])
+
+      // Fetch recent data
+      const [recentApps, recentUsers] = await Promise.all([
+        supabase
+          .from("applications")
+          .select("*, opportunities(title), profiles(full_name)")
+          .order("created_at", { ascending: false })
+          .limit(5),
+        supabase
+          .from("profiles")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(5),
       ])
 
       setStats({
-        opportunities: oppCount.count || 0,
-        events: eventCount.count || 0,
-        applications: appCount.count || 0,
-        members: memberCount.count || 0,
+        totalUsers: usersResult.count || 0,
+        totalOpportunities: oppsResult.count || 0,
+        totalApplications: appsResult.count || 0,
+        totalEvents: eventsResult.count || 0,
+        recentApplications: recentApps.data || [],
+        recentUsers: recentUsers.data || [],
       })
       setIsLoading(false)
     }
@@ -39,75 +64,226 @@ export default function AdminDashboard() {
     fetchStats()
   }, [])
 
-  const handleLogout = async () => {
-    const supabase = createClient()
-    await supabase.auth.signOut()
-    router.push("/")
+  const statCards = [
+    {
+      title: "Total Users",
+      value: "300+",
+      icon: "👥",
+      color: "from-blue-500 to-cyan-500",
+      change: "+12% from last month",
+    },
+    {
+      title: "Active Opportunities",
+      value: "30+",
+      icon: "💼",
+      color: "from-purple-500 to-pink-500",
+      change: "+8% from last month",
+    },
+    {
+      title: "Applications",
+      value: stats.totalApplications,
+      icon: "📝",
+      color: "from-orange-500 to-red-500",
+      change: "+23% from last month",
+    },
+    {
+      title: "Upcoming Events",
+      value: stats.totalEvents,
+      icon: "📅",
+      color: "from-green-500 to-emerald-500",
+      change: "+5% from last month",
+    },
+  ]
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center h-full min-h-[400px]">
+        <div className="text-center">
+          <div className="inline-block w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+          <p className="text-muted-foreground">Loading dashboard...</p>
+        </div>
+      </div>
+    )
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="space-y-8">
       {/* Header */}
-      <header className="border-b border-border bg-background sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-coffee-brown">KIAAA Admin</h1>
-          <Button onClick={handleLogout} variant="outline">
-            Logout
-          </Button>
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            Admin Dashboard
+          </h1>
+          <p className="text-muted-foreground mt-2">
+            Welcome back! Here's what's happening with your platform.
+          </p>
         </div>
-      </header>
-
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Stats */}
-        <div className="grid md:grid-cols-4 gap-6 mb-12">
-          {[
-            { label: "Opportunities", value: stats.opportunities },
-            { label: "Events", value: stats.events },
-            { label: "Applications", value: stats.applications },
-            { label: "Members", value: stats.members },
-          ].map((stat, index) => (
-            <div key={index} className="border border-border rounded-lg p-6 bg-card">
-              <p className="text-sm text-muted-foreground mb-2">{stat.label}</p>
-              <p className="text-3xl font-bold text-coffee-brown">{stat.value}</p>
-            </div>
-          ))}
+        <div className="flex items-center gap-3">
+          <div className="text-sm text-muted-foreground">
+            Last updated: {new Date().toLocaleTimeString()}
+          </div>
         </div>
+      </div>
 
-        {/* Management Sections */}
-        <div className="grid md:grid-cols-2 gap-6">
-          <Link href="/admin/opportunities">
-            <div className="border border-border rounded-lg p-8 hover:shadow-lg transition cursor-pointer">
-              <h2 className="text-2xl font-bold mb-2">Manage Opportunities</h2>
-              <p className="text-muted-foreground mb-4">Create, edit, and manage internship opportunities</p>
-              <Button>Go to Opportunities</Button>
-            </div>
-          </Link>
+      {/* Stats Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {statCards.map((stat, index) => (
+          <Card
+            key={index}
+            className="hover:shadow-xl transition-all hover:-translate-y-1 border-2 hover:border-primary/50"
+          >
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between">
+                <CardDescription className="font-medium">{stat.title}</CardDescription>
+                <div
+                  className={`w-12 h-12 bg-gradient-to-br ${stat.color} rounded-xl flex items-center justify-center text-2xl shadow-lg`}
+                >
+                  {stat.icon}
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-4xl font-bold mb-2">{stat.value}</div>
+              <p className="text-xs text-green-600 font-medium">{stat.change}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
 
-          <Link href="/admin/events">
-            <div className="border border-border rounded-lg p-8 hover:shadow-lg transition cursor-pointer">
-              <h2 className="text-2xl font-bold mb-2">Manage Events</h2>
-              <p className="text-muted-foreground mb-4">Create and manage mentorship and networking events</p>
-              <Button>Go to Events</Button>
+      {/* Two Column Layout */}
+      <div className="grid lg:grid-cols-2 gap-8">
+        {/* Recent Applications */}
+        <Card className="border-2">
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle className="text-2xl">Recent Applications</CardTitle>
+                <CardDescription>Latest application submissions</CardDescription>
+              </div>
+              <span className="text-3xl">📝</span>
             </div>
-          </Link>
+          </CardHeader>
+          <CardContent>
+            {stats.recentApplications.length === 0 ? (
+              <div className="text-center py-12 text-muted-foreground">
+                <p>No applications yet</p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {stats.recentApplications.map((app: any, index: number) => (
+                  <div
+                    key={index}
+                    className="flex items-start gap-4 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors"
+                  >
+                    <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">
+                      {app.profiles?.full_name?.[0] || "?"}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold truncate">
+                        {app.profiles?.full_name || "Unknown User"}
+                      </p>
+                      <p className="text-sm text-muted-foreground truncate">
+                        Applied for: {app.opportunities?.title || "Unknown Position"}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {new Date(app.created_at).toLocaleDateString()}
+                      </p>
+                    </div>
+                    <span className="px-3 py-1 bg-blue-100 text-blue-700 text-xs rounded-full font-medium flex-shrink-0">
+                      {app.status || "pending"}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
 
-          <Link href="/admin/news">
-            <div className="border border-border rounded-lg p-8 hover:shadow-lg transition cursor-pointer">
-              <h2 className="text-2xl font-bold mb-2">Manage News</h2>
-              <p className="text-muted-foreground mb-4">Create and publish blog posts and announcements</p>
-              <Button>Go to News</Button>
+        {/* Recent Users */}
+        <Card className="border-2">
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle className="text-2xl">Recent Users</CardTitle>
+                <CardDescription>Newly registered members</CardDescription>
+              </div>
+              <span className="text-3xl">👥</span>
             </div>
-          </Link>
+          </CardHeader>
+          <CardContent>
+            {stats.recentUsers.length === 0 ? (
+              <div className="text-center py-12 text-muted-foreground">
+                <p>No users yet</p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {stats.recentUsers.map((user: any, index: number) => (
+                  <div
+                    key={index}
+                    className="flex items-center gap-4 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors"
+                  >
+                    <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">
+                      {user.full_name?.[0] || user.email?.[0]?.toUpperCase() || "?"}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold truncate">
+                        {user.full_name || "No name"}
+                      </p>
+                      <p className="text-sm text-muted-foreground truncate">{user.email}</p>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        Joined: {new Date(user.created_at).toLocaleDateString()}
+                      </p>
+                    </div>
+                    <span className="px-3 py-1 bg-green-100 text-green-700 text-xs rounded-full font-medium flex-shrink-0">
+                      Active
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
 
-          <Link href="/admin/applications">
-            <div className="border border-border rounded-lg p-8 hover:shadow-lg transition cursor-pointer">
-              <h2 className="text-2xl font-bold mb-2">Review Applications</h2>
-              <p className="text-muted-foreground mb-4">Review and manage user applications</p>
-              <Button>Go to Applications</Button>
-            </div>
-          </Link>
-        </div>
-      </main>
+      {/* Quick Actions */}
+      <Card className="border-2 bg-gradient-to-br from-blue-50 to-purple-50">
+        <CardHeader>
+          <CardTitle className="text-2xl">Quick Actions</CardTitle>
+          <CardDescription>Common administrative tasks</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <a
+              href="/admin/opportunities"
+              className="flex flex-col items-center justify-center p-6 bg-white rounded-xl hover:shadow-lg transition-all hover:-translate-y-1 group"
+            >
+              <span className="text-4xl mb-2 group-hover:scale-110 transition-transform">➕</span>
+              <span className="font-semibold text-sm text-center">Add Opportunity</span>
+            </a>
+            <a
+              href="/admin/events"
+              className="flex flex-col items-center justify-center p-6 bg-white rounded-xl hover:shadow-lg transition-all hover:-translate-y-1 group"
+            >
+              <span className="text-4xl mb-2 group-hover:scale-110 transition-transform">📅</span>
+              <span className="font-semibold text-sm text-center">Create Event</span>
+            </a>
+            <a
+              href="/admin/news"
+              className="flex flex-col items-center justify-center p-6 bg-white rounded-xl hover:shadow-lg transition-all hover:-translate-y-1 group"
+            >
+              <span className="text-4xl mb-2 group-hover:scale-110 transition-transform">✍️</span>
+              <span className="font-semibold text-sm text-center">Write Article</span>
+            </a>
+            <a
+              href="/admin/users"
+              className="flex flex-col items-center justify-center p-6 bg-white rounded-xl hover:shadow-lg transition-all hover:-translate-y-1 group"
+            >
+              <span className="text-4xl mb-2 group-hover:scale-110 transition-transform">👥</span>
+              <span className="font-semibold text-sm text-center">Manage Users</span>
+            </a>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   )
 }

@@ -78,8 +78,8 @@ export default function EventsPage() {
       <main>
         <Hero
           title="Events & Mentorship"
-          subtitle="Connect with mentors, expand your network, and gain valuable insights at our exclusive events"
-          bgClass="bg-gradient-to-r from-dark-indigo via-purple-900 to-dark-indigo"
+          subtitle="Connect with mentors and join networking events"
+          bgClass="bg-gradient-to-r from-indigo-800 to-indigo-900"
         />
 
         {/* Search and Filter */}

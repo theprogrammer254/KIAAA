@@ -78,8 +78,8 @@ export default function OpportunitiesPage() {
       <main>
         <Hero
           title="Opportunities"
-          subtitle="Discover internship and attachment positions from top companies across Kenya - your next career move starts here"
-          bgClass="bg-gradient-to-r from-coffee-brown via-amber-900 to-coffee-brown"
+          subtitle="Discover internship and attachment positions from top companies"
+          bgClass="bg-gradient-to-r from-amber-800 to-orange-900"
         />
 
         {/* Search and Filter */}

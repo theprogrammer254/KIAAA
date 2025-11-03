@@ -71,7 +71,7 @@ export default function SignUpPage() {
           <div className="space-y-6">
             <div className="flex items-center gap-4 p-4 bg-white/10 backdrop-blur-sm rounded-xl">
               <span className="text-3xl">✨</span>
-              <p className="text-white/90">Access 500+ opportunities from top companies</p>
+              <p className="text-white/90">Access 30+ opportunities from top companies</p>
             </div>
             <div className="flex items-center gap-4 p-4 bg-white/10 backdrop-blur-sm rounded-xl">
               <span className="text-3xl">🎓</span>
@@ -79,7 +79,7 @@ export default function SignUpPage() {
             </div>
             <div className="flex items-center gap-4 p-4 bg-white/10 backdrop-blur-sm rounded-xl">
               <span className="text-3xl">🌟</span>
-              <p className="text-white/90">Network with 5,000+ professionals</p>
+              <p className="text-white/90">Network with 300+ professionals</p>
             </div>
           </div>
         </div>

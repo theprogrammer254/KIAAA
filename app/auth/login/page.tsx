@@ -137,7 +137,7 @@ export default function LoginPage() {
                   <div className="mt-6 text-center text-sm">
                     Don&apos;t have an account?{" "}
                     <Link href="/auth/sign-up" className="text-primary font-semibold hover:underline">
-                      Sign up for free
+                      Sign up
                     </Link>
                   </div>
                 </form>
