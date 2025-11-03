@@ -2,8 +2,10 @@
 
 import { createClient } from "@/lib/supabase/client"
 import { Navbar } from "@/components/navbar"
+import Hero from "@/components/hero"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Card, CardContent } from "@/components/ui/card"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 
@@ -63,105 +65,146 @@ export default function EventsPage() {
     setFilteredEvents(filtered)
   }, [searchTerm, filterType, events])
 
+  const eventTypeConfig: { [key: string]: { icon: string; color: string } } = {
+    mentorship: { icon: "🎯", color: "from-blue-500 to-cyan-500" },
+    networking: { icon: "🤝", color: "from-purple-500 to-pink-500" },
+    workshop: { icon: "💡", color: "from-orange-500 to-red-500" },
+    webinar: { icon: "🖥️", color: "from-green-500 to-emerald-500" },
+  }
+
   return (
     <>
       <Navbar />
       <main>
-        {/* Header */}
-        <section className="bg-dark-indigo text-white py-12 md:py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="text-4xl font-bold mb-2">Events & Mentorship</h1>
-            <p className="text-ghost-white">Connect with mentors and join networking events</p>
-          </div>
-        </section>
+        <Hero
+          title="Events & Mentorship"
+          subtitle="Connect with mentors, expand your network, and gain valuable insights at our exclusive events"
+          bgClass="bg-gradient-to-r from-dark-indigo via-purple-900 to-dark-indigo"
+        />
 
         {/* Search and Filter */}
-        <section className="bg-background border-b border-border py-8">
+        <section className="bg-muted/30 border-b border-border py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-3 gap-4">
-              <Input
-                placeholder="Search events..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="md:col-span-2"
-              />
+              <div className="md:col-span-2 relative">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-xl">🔍</span>
+                <Input
+                  placeholder="Search events by title or location..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-12 h-12 text-base shadow-sm"
+                />
+              </div>
               <select
                 value={filterType}
                 onChange={(e) => setFilterType(e.target.value)}
-                className="px-4 py-2 border border-border rounded-lg bg-background"
+                className="px-4 py-3 h-12 border border-border rounded-lg bg-background shadow-sm font-medium hover:border-primary transition-colors cursor-pointer"
               >
                 <option value="all">All Types</option>
-                <option value="mentorship">Mentorship</option>
-                <option value="networking">Networking</option>
-                <option value="workshop">Workshop</option>
-                <option value="webinar">Webinar</option>
+                <option value="mentorship">🎯 Mentorship</option>
+                <option value="networking">🤝 Networking</option>
+                <option value="workshop">💡 Workshop</option>
+                <option value="webinar">🖥️ Webinar</option>
               </select>
             </div>
           </div>
         </section>
 
         {/* Events List */}
-        <section className="py-12 md:py-16 bg-background">
+        <section className="py-16 md:py-24 bg-background">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {isLoading ? (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground">Loading events...</p>
+              <div className="text-center py-20">
+                <div className="inline-block w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+                <p className="text-muted-foreground text-lg">Loading events...</p>
               </div>
             ) : filteredEvents.length === 0 ? (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground mb-4">No events found matching your criteria</p>
-                <Button
-                  onClick={() => {
-                    setSearchTerm("")
-                    setFilterType("all")
-                  }}
-                  variant="outline"
-                >
-                  Clear Filters
-                </Button>
-              </div>
+              <Card className="text-center py-20">
+                <CardContent>
+                  <span className="text-6xl mb-4 block">📅</span>
+                  <p className="text-muted-foreground text-lg mb-4">No events found matching your criteria</p>
+                  <Button
+                    onClick={() => {
+                      setSearchTerm("")
+                      setFilterType("all")
+                    }}
+                    variant="outline"
+                    size="lg"
+                  >
+                    Clear Filters
+                  </Button>
+                </CardContent>
+              </Card>
             ) : (
-              <div className="grid md:grid-cols-2 gap-6">
-                {filteredEvents.map((event) => (
-                  <Link key={event.id} href={`/events/${event.id}`}>
-                    <div className="border border-border rounded-lg overflow-hidden hover:shadow-lg transition cursor-pointer h-full flex flex-col">
-                      <div className="bg-gradient-to-r from-coffee-brown to-dark-indigo text-white p-6">
-                        <div className="flex justify-between items-start mb-2">
-                          <h3 className="text-xl font-semibold">{event.title}</h3>
-                          <span className="px-3 py-1 bg-ghost-white text-coffee-brown text-xs rounded-full font-medium">
-                            {event.event_type}
-                          </span>
-                        </div>
-                        <p className="text-ghost-white text-sm">{event.location}</p>
-                      </div>
-
-                      <div className="p-6 flex-1 flex flex-col">
-                        <p className="text-muted-foreground mb-4 line-clamp-2">{event.description}</p>
-
-                        <div className="space-y-2 mb-4 text-sm">
-                          <div>
-                            <p className="text-muted-foreground">Date & Time</p>
-                            <p className="font-medium">
-                              {new Date(event.start_date).toLocaleDateString()} at{" "}
-                              {new Date(event.start_date).toLocaleTimeString([], {
-                                hour: "2-digit",
-                                minute: "2-digit",
-                              })}
-                            </p>
-                          </div>
-                          <div>
-                            <p className="text-muted-foreground">Attendees</p>
-                            <p className="font-medium">
-                              {event.max_attendees ? `Up to ${event.max_attendees} people` : "Unlimited"}
-                            </p>
+              <div className="grid md:grid-cols-2 gap-8">
+                {filteredEvents.map((event) => {
+                  const config = eventTypeConfig[event.event_type] || { icon: "📅", color: "from-gray-500 to-gray-700" }
+                  return (
+                    <Link key={event.id} href={`/events/${event.id}`} className="group">
+                      <Card className="overflow-hidden hover:shadow-2xl transition-all hover:-translate-y-2 h-full flex flex-col">
+                        <div className={`bg-gradient-to-r ${config.color} text-white p-8 relative overflow-hidden`}>
+                          <div className="absolute inset-0 bg-grid-white/[0.05] bg-[size:30px_30px]" />
+                          <div className="relative flex justify-between items-start">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-3 mb-3">
+                                <span className="text-4xl">{config.icon}</span>
+                                <span className="px-4 py-1.5 bg-white/90 backdrop-blur-sm text-primary text-xs rounded-full font-bold uppercase shadow-lg">
+                                  {event.event_type}
+                                </span>
+                              </div>
+                              <h3 className="text-2xl font-bold mb-2 group-hover:scale-105 transition-transform">
+                                {event.title}
+                              </h3>
+                              <p className="text-white/90 text-sm flex items-center gap-2">
+                                <span>📍</span>
+                                {event.location}
+                              </p>
+                            </div>
                           </div>
                         </div>
 
-                        <Button className="w-full mt-auto">Register Now</Button>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
+                        <CardContent className="flex-1 flex flex-col pt-6">
+                          <p className="text-muted-foreground mb-6 line-clamp-2 leading-relaxed">
+                            {event.description}
+                          </p>
+
+                          <div className="space-y-4 mb-6">
+                            <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+                              <span className="text-2xl">📅</span>
+                              <div>
+                                <p className="text-xs text-muted-foreground font-medium">Date & Time</p>
+                                <p className="font-semibold">
+                                  {new Date(event.start_date).toLocaleDateString('en-US', {
+                                    month: 'short',
+                                    day: 'numeric',
+                                    year: 'numeric'
+                                  })} at{" "}
+                                  {new Date(event.start_date).toLocaleTimeString([], {
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                  })}
+                                </p>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+                              <span className="text-2xl">👥</span>
+                              <div>
+                                <p className="text-xs text-muted-foreground font-medium">Capacity</p>
+                                <p className="font-semibold">
+                                  {event.max_attendees ? `Up to ${event.max_attendees} attendees` : "Unlimited seats"}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <Button className="w-full mt-auto group-hover:bg-primary/90 transition-colors" size="lg">
+                            Register Now →
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    </Link>
+                  )
+                })}
               </div>
             )}
           </div>

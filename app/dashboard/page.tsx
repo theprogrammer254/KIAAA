@@ -103,8 +103,9 @@ export default function DashboardPage() {
     return (
       <>
         <Navbar />
-        <div className="flex items-center justify-center min-h-screen">
-          <p className="text-muted-foreground">Loading...</p>
+        <div className="flex flex-col items-center justify-center min-h-screen">
+          <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+          <p className="text-muted-foreground text-lg">Loading your dashboard...</p>
         </div>
       </>
     )
@@ -113,83 +114,99 @@ export default function DashboardPage() {
   return (
     <>
       <Navbar />
-      <main className="bg-background min-h-screen">
+      <main className="bg-muted/30 min-h-screen">
+        {/* Hero Banner */}
+        <div className="bg-gradient-to-r from-primary via-secondary to-accent text-white py-12 relative overflow-hidden">
+          <div className="absolute inset-0 bg-grid-white/[0.05] bg-[size:50px_50px]" />
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 className="text-3xl md:text-4xl font-bold mb-2">Welcome back, {profile?.full_name || 'User'}! 👋</h1>
+            <p className="text-white/90 text-lg">Manage your profile, track applications, and view your events</p>
+          </div>
+        </div>
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           {/* Profile Section */}
           <div className="mb-12">
-            <div className="border border-border rounded-lg p-8">
-              <div className="flex justify-between items-start mb-6">
-                <h2 className="text-2xl font-bold">My Profile</h2>
-                <Button onClick={() => setIsEditing(!isEditing)} variant="outline">
-                  {isEditing ? "Cancel" : "Edit Profile"}
+            <div className="bg-card border-2 border-border rounded-xl p-8 shadow-xl">
+              <div className="flex justify-between items-start mb-8">
+                <div>
+                  <h2 className="text-3xl font-bold mb-2">My Profile</h2>
+                  <p className="text-muted-foreground">Manage your personal information</p>
+                </div>
+                <Button onClick={() => setIsEditing(!isEditing)} variant="outline" size="lg">
+                  {isEditing ? "Cancel" : "✏️ Edit Profile"}
                 </Button>
               </div>
 
               {isEditing ? (
-                <div className="space-y-4">
-                  <div className="grid md:grid-cols-2 gap-4">
+                <div className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <label className="text-sm font-medium">Full Name</label>
+                      <label className="text-sm font-semibold mb-2 block">Full Name</label>
                       <input
                         type="text"
                         value={editData.full_name || ""}
                         onChange={(e) => setEditData({ ...editData, full_name: e.target.value })}
-                        className="w-full px-4 py-2 border border-border rounded-lg mt-1"
+                        className="w-full px-4 py-3 border-2 border-border rounded-lg focus:border-primary focus:outline-none transition-colors"
+                        placeholder="Enter your full name"
                       />
                     </div>
                     <div>
-                      <label className="text-sm font-medium">Phone</label>
+                      <label className="text-sm font-semibold mb-2 block">Phone</label>
                       <input
                         type="tel"
                         value={editData.phone || ""}
                         onChange={(e) => setEditData({ ...editData, phone: e.target.value })}
-                        className="w-full px-4 py-2 border border-border rounded-lg mt-1"
+                        className="w-full px-4 py-3 border-2 border-border rounded-lg focus:border-primary focus:outline-none transition-colors"
+                        placeholder="Enter your phone number"
                       />
                     </div>
-                    <div>
-                      <label className="text-sm font-medium">Organization</label>
+                    <div className="md:col-span-2">
+                      <label className="text-sm font-semibold mb-2 block">Organization</label>
                       <input
                         type="text"
                         value={editData.organization || ""}
                         onChange={(e) => setEditData({ ...editData, organization: e.target.value })}
-                        className="w-full px-4 py-2 border border-border rounded-lg mt-1"
+                        className="w-full px-4 py-3 border-2 border-border rounded-lg focus:border-primary focus:outline-none transition-colors"
+                        placeholder="Enter your organization"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Bio</label>
+                    <label className="text-sm font-semibold mb-2 block">Bio</label>
                     <textarea
                       value={editData.bio || ""}
                       onChange={(e) => setEditData({ ...editData, bio: e.target.value })}
-                      className="w-full px-4 py-2 border border-border rounded-lg mt-1"
+                      className="w-full px-4 py-3 border-2 border-border rounded-lg focus:border-primary focus:outline-none transition-colors"
                       rows={4}
+                      placeholder="Tell us about yourself..."
                     />
                   </div>
-                  <Button onClick={handleUpdateProfile} className="w-full">
-                    Save Changes
+                  <Button onClick={handleUpdateProfile} className="w-full" size="lg">
+                    💾 Save Changes
                   </Button>
                 </div>
               ) : (
-                <div className="space-y-4">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Full Name</p>
-                    <p className="font-medium">{profile?.full_name || "Not set"}</p>
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div className="p-4 bg-muted/50 rounded-lg">
+                    <p className="text-sm text-muted-foreground mb-1 font-medium">Full Name</p>
+                    <p className="font-semibold text-lg">{profile?.full_name || "Not set"}</p>
                   </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Email</p>
-                    <p className="font-medium">{profile?.email}</p>
+                  <div className="p-4 bg-muted/50 rounded-lg">
+                    <p className="text-sm text-muted-foreground mb-1 font-medium">Email</p>
+                    <p className="font-semibold text-lg">{profile?.email}</p>
                   </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Phone</p>
-                    <p className="font-medium">{profile?.phone || "Not set"}</p>
+                  <div className="p-4 bg-muted/50 rounded-lg">
+                    <p className="text-sm text-muted-foreground mb-1 font-medium">Phone</p>
+                    <p className="font-semibold text-lg">{profile?.phone || "Not set"}</p>
                   </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Organization</p>
-                    <p className="font-medium">{profile?.organization || "Not set"}</p>
+                  <div className="p-4 bg-muted/50 rounded-lg">
+                    <p className="text-sm text-muted-foreground mb-1 font-medium">Organization</p>
+                    <p className="font-semibold text-lg">{profile?.organization || "Not set"}</p>
                   </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Bio</p>
-                    <p className="font-medium">{profile?.bio || "Not set"}</p>
+                  <div className="p-4 bg-muted/50 rounded-lg md:col-span-2">
+                    <p className="text-sm text-muted-foreground mb-1 font-medium">Bio</p>
+                    <p className="font-semibold text-lg">{profile?.bio || "Not set"}</p>
                   </div>
                 </div>
               )}
@@ -198,33 +215,48 @@ export default function DashboardPage() {
 
           {/* Applications Section */}
           <div className="mb-12">
-            <h2 className="text-2xl font-bold mb-6">My Applications</h2>
+            <div className="flex items-center gap-3 mb-6">
+              <span className="text-3xl">💼</span>
+              <div>
+                <h2 className="text-3xl font-bold">My Applications</h2>
+                <p className="text-muted-foreground">Track your opportunity applications</p>
+              </div>
+            </div>
             {applications.length === 0 ? (
-              <div className="border border-border rounded-lg p-8 text-center">
-                <p className="text-muted-foreground mb-4">You haven't applied to any opportunities yet</p>
+              <div className="bg-card border-2 border-border rounded-xl p-12 text-center shadow-lg">
+                <span className="text-6xl mb-4 block">📝</span>
+                <p className="text-muted-foreground text-lg mb-6">You haven't applied to any opportunities yet</p>
                 <Link href="/opportunities">
-                  <Button>Browse Opportunities</Button>
+                  <Button size="lg">Browse Opportunities →</Button>
                 </Link>
               </div>
             ) : (
               <div className="space-y-4">
                 {applications.map((app) => (
-                  <div key={app.id} className="border border-border rounded-lg p-6">
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <h3 className="font-semibold text-lg">{app.opportunities?.title}</h3>
-                        <p className="text-muted-foreground">{app.opportunities?.company}</p>
-                        <p className="text-sm text-muted-foreground mt-2">
-                          Applied: {new Date(app.created_at).toLocaleDateString()}
+                  <div key={app.id} className="bg-card border-2 border-border rounded-xl p-6 hover:shadow-xl transition-all">
+                    <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
+                      <div className="flex-1">
+                        <h3 className="font-bold text-xl mb-2">{app.opportunities?.title}</h3>
+                        <p className="text-muted-foreground text-lg mb-3 flex items-center gap-2">
+                          <span>🏢</span>
+                          {app.opportunities?.company}
+                        </p>
+                        <p className="text-sm text-muted-foreground flex items-center gap-2">
+                          <span>📅</span>
+                          Applied: {new Date(app.created_at).toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric'
+                          })}
                         </p>
                       </div>
                       <span
-                        className={`px-3 py-1 rounded-full text-sm font-medium ${
+                        className={`px-4 py-2 rounded-full text-sm font-bold uppercase ${
                           app.status === "accepted"
-                            ? "bg-green-100 text-green-800"
+                            ? "bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-400"
                             : app.status === "rejected"
-                              ? "bg-red-100 text-red-800"
-                              : "bg-yellow-100 text-yellow-800"
+                              ? "bg-red-100 dark:bg-red-900/20 text-red-800 dark:text-red-400"
+                              : "bg-yellow-100 dark:bg-yellow-900/20 text-yellow-800 dark:text-yellow-400"
                         }`}
                       >
                         {app.status}
@@ -238,25 +270,54 @@ export default function DashboardPage() {
 
           {/* Event Registrations Section */}
           <div>
-            <h2 className="text-2xl font-bold mb-6">My Events</h2>
+            <div className="flex items-center gap-3 mb-6">
+              <span className="text-3xl">📅</span>
+              <div>
+                <h2 className="text-3xl font-bold">My Events</h2>
+                <p className="text-muted-foreground">View your upcoming events</p>
+              </div>
+            </div>
             {registrations.length === 0 ? (
-              <div className="border border-border rounded-lg p-8 text-center">
-                <p className="text-muted-foreground mb-4">You haven't registered for any events yet</p>
+              <div className="bg-card border-2 border-border rounded-xl p-12 text-center shadow-lg">
+                <span className="text-6xl mb-4 block">🎉</span>
+                <p className="text-muted-foreground text-lg mb-6">You haven't registered for any events yet</p>
                 <Link href="/events">
-                  <Button>Browse Events</Button>
+                  <Button size="lg">Browse Events →</Button>
                 </Link>
               </div>
             ) : (
-              <div className="space-y-4">
+              <div className="grid md:grid-cols-2 gap-6">
                 {registrations.map((reg) => (
-                  <div key={reg.id} className="border border-border rounded-lg p-6">
-                    <h3 className="font-semibold text-lg">{reg.events?.title}</h3>
-                    <p className="text-sm text-muted-foreground mt-2">
-                      Registered: {new Date(reg.registered_at).toLocaleDateString()}
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      Event Date: {new Date(reg.events?.start_date || "").toLocaleDateString()}
-                    </p>
+                  <div key={reg.id} className="bg-card border-2 border-border rounded-xl p-6 hover:shadow-xl transition-all">
+                    <h3 className="font-bold text-xl mb-4">{reg.events?.title}</h3>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+                        <span className="text-2xl">✅</span>
+                        <div>
+                          <p className="text-xs text-muted-foreground font-medium">Registered</p>
+                          <p className="font-semibold">
+                            {new Date(reg.registered_at).toLocaleDateString('en-US', {
+                              year: 'numeric',
+                              month: 'long',
+                              day: 'numeric'
+                            })}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+                        <span className="text-2xl">📆</span>
+                        <div>
+                          <p className="text-xs text-muted-foreground font-medium">Event Date</p>
+                          <p className="font-semibold">
+                            {new Date(reg.events?.start_date || "").toLocaleDateString('en-US', {
+                              year: 'numeric',
+                              month: 'long',
+                              day: 'numeric'
+                            })}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>

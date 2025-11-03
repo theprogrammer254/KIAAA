@@ -2,7 +2,9 @@
 
 import { createClient } from "@/lib/supabase/client"
 import { Navbar } from "@/components/navbar"
+import Hero from "@/components/hero"
 import { Input } from "@/components/ui/input"
+import { Card, CardContent } from "@/components/ui/card"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 
@@ -60,74 +62,95 @@ export default function NewsPage() {
     setFilteredArticles(filtered)
   }, [searchTerm, filterCategory, articles])
 
+  const categoryColors: { [key: string]: string } = {
+    news: "from-blue-500 to-cyan-500",
+    blog: "from-purple-500 to-pink-500",
+    announcement: "from-orange-500 to-red-500",
+  }
+
   return (
     <>
       <Navbar />
       <main>
-        {/* Header */}
-        <section className="bg-coffee-brown text-white py-12 md:py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="text-4xl font-bold mb-2">News & Blog</h1>
-            <p className="text-ghost-white">Stay updated with the latest from KIAAA</p>
-          </div>
-        </section>
+        <Hero
+          title="News & Blog"
+          subtitle="Stay updated with the latest from KIAAA - industry insights, success stories, and announcements"
+          bgClass="bg-gradient-to-r from-coffee-brown via-dark-indigo to-coffee-brown"
+        />
 
         {/* Search and Filter */}
-        <section className="bg-background border-b border-border py-8">
+        <section className="bg-muted/30 border-b border-border py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-3 gap-4">
-              <Input
-                placeholder="Search articles..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="md:col-span-2"
-              />
+              <div className="md:col-span-2 relative">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-xl">🔍</span>
+                <Input
+                  placeholder="Search articles..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-12 h-12 text-base shadow-sm"
+                />
+              </div>
               <select
                 value={filterCategory}
                 onChange={(e) => setFilterCategory(e.target.value)}
-                className="px-4 py-2 border border-border rounded-lg bg-background"
+                className="px-4 py-3 h-12 border border-border rounded-lg bg-background shadow-sm font-medium hover:border-primary transition-colors cursor-pointer"
               >
                 <option value="all">All Categories</option>
-                <option value="news">News</option>
-                <option value="blog">Blog</option>
-                <option value="announcement">Announcement</option>
+                <option value="news">📰 News</option>
+                <option value="blog">✍️ Blog</option>
+                <option value="announcement">📢 Announcement</option>
               </select>
             </div>
           </div>
         </section>
 
         {/* Articles Grid */}
-        <section className="py-12 md:py-16 bg-background">
+        <section className="py-16 md:py-24 bg-background">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {isLoading ? (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground">Loading articles...</p>
+              <div className="text-center py-20">
+                <div className="inline-block w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+                <p className="text-muted-foreground text-lg">Loading articles...</p>
               </div>
             ) : filteredArticles.length === 0 ? (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground">No articles found</p>
-              </div>
+              <Card className="text-center py-20">
+                <CardContent>
+                  <span className="text-6xl mb-4 block">📰</span>
+                  <p className="text-muted-foreground text-lg mb-2">No articles found</p>
+                  <p className="text-sm text-muted-foreground">Try adjusting your search or filters</p>
+                </CardContent>
+              </Card>
             ) : (
-              <div className="grid md:grid-cols-3 gap-6">
+              <div className="grid md:grid-cols-3 gap-8">
                 {filteredArticles.map((article) => (
-                  <Link key={article.id} href={`/news/${article.slug}`}>
-                    <div className="border border-border rounded-lg overflow-hidden hover:shadow-lg transition cursor-pointer h-full flex flex-col">
-                      {article.featured_image && (
-                        <div className="w-full h-48 bg-gradient-to-br from-coffee-brown to-dark-indigo"></div>
-                      )}
-                      <div className="p-6 flex-1 flex flex-col">
-                        <span className="inline-block px-3 py-1 bg-coffee-brown text-white text-xs rounded-full font-medium mb-3 w-fit">
-                          {article.category}
-                        </span>
-                        <h3 className="text-lg font-semibold mb-2 line-clamp-2">{article.title}</h3>
-                        <p className="text-muted-foreground text-sm mb-4 line-clamp-3">{article.excerpt}</p>
-                        <div className="mt-auto">
-                          <p className="text-xs text-muted-foreground">
-                            {new Date(article.created_at).toLocaleDateString()}
-                          </p>
+                  <Link key={article.id} href={`/news/${article.slug}`} className="group">
+                    <Card className="overflow-hidden hover:shadow-2xl transition-all hover:-translate-y-2 h-full flex flex-col">
+                      <div className={`w-full h-52 bg-gradient-to-br ${categoryColors[article.category] || 'from-gray-500 to-gray-700'} relative overflow-hidden`}>
+                        <div className="absolute inset-0 bg-grid-white/[0.05] bg-[size:30px_30px]" />
+                        <div className="absolute bottom-4 left-4">
+                          <span className="inline-block px-4 py-2 bg-white/90 backdrop-blur-sm text-primary text-xs rounded-full font-bold uppercase shadow-lg">
+                            {article.category}
+                          </span>
                         </div>
                       </div>
-                    </div>
+                      <CardContent className="flex-1 flex flex-col pt-6">
+                        <h3 className="text-xl font-bold mb-3 line-clamp-2 group-hover:text-primary transition-colors">
+                          {article.title}
+                        </h3>
+                        <p className="text-muted-foreground text-sm mb-4 line-clamp-3 leading-relaxed">
+                          {article.excerpt}
+                        </p>
+                        <div className="mt-auto flex items-center gap-2 text-xs text-muted-foreground pt-4 border-t border-border">
+                          <span>📅</span>
+                          <span>{new Date(article.created_at).toLocaleDateString('en-US', { 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric' 
+                          })}</span>
+                        </div>
+                      </CardContent>
+                    </Card>
                   </Link>
                 ))}
               </div>
