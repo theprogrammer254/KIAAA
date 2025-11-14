@@ -87,6 +87,11 @@ export function Footer() {
                   <span>→</span> Cookie Policy
                 </Link>
               </li>
+              <li>
+                <a href="/KIAAA_Constitution_Public_Version.pdf" download className="text-gray-600 hover:text-blue-600 transition-colors flex items-center gap-2">
+                  <span>→</span> Constitution
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -100,11 +105,11 @@ export function Footer() {
               <a href="#" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-100 hover:bg-blue-600 hover:text-white transition-all flex items-center justify-center text-gray-600">
                 <span className="text-base sm:text-lg">𝕏</span>
               </a>
-              <a href="#" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-100 hover:bg-blue-600 hover:text-white transition-all flex items-center justify-center text-gray-600">
+              <a href="https://www.linkedin.com/groups/16118037" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-100 hover:bg-blue-600 hover:text-white transition-all flex items-center justify-center text-gray-600">
                 <span className="text-base sm:text-lg">in</span>
               </a>
-              <a href="#" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-100 hover:bg-blue-600 hover:text-white transition-all flex items-center justify-center text-gray-600">
-                <span className="text-base sm:text-lg">f</span>
+              <a href="https://www.tiktok.com/@kiaa27636?_r=1&_t=ZM-91LNshdOjjY" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-100 hover:bg-blue-600 hover:text-white transition-all flex items-center justify-center text-gray-600">
+                <span className="text-base sm:text-lg">t</span>
               </a>
             </div>
           </div>
