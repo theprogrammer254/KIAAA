@@ -138,7 +138,9 @@ export function Footer() {
               {[
                 { href: "#", icon: "𝕏", label: "Twitter" },
                 { href: "https://www.linkedin.com/groups/16118037", icon: "in", label: "LinkedIn" },
-                { href: "https://www.tiktok.com/@kiaa27636?_r=1&_t=ZM-91LNshdOjjY", icon: "t", label: "TikTok" }
+                { href: "https://www.tiktok.com/@kiaa27636?_r=1&_t=ZM-91LNshdOjjY", icon: "t", label: "TikTok" },
+                { href: "https://www.facebook.com/share/14PyQLX1xEF/", icon: "f", label: "Facebook" },
+                { href: "https://chat.whatsapp.com/KmWc8eCtBEm7s1pPjKjnz6?mode=wwt", icon: "💬", label: "WhatsApp Community" }
               ].map((social, index) => (
                 <a
                   key={social.href}
