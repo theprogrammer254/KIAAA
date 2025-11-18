@@ -8,7 +8,7 @@ export default function HomePage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen">
+      <main id="main-content" className="min-h-screen">
         {/* Hero Section - Light, vibrant, mobile-optimized */}
         <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-purple-50 to-orange-50">
           {/* Decorative elements */}

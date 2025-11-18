@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/client"
 import { Navbar } from "@/components/navbar"
 import { Button } from "@/components/ui/button"
 import { Footer } from "@/components/footer"
+import { DashboardSkeleton } from "@/components/dashboard-skeleton"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
@@ -104,10 +105,20 @@ export default function DashboardPage() {
     return (
       <>
         <Navbar />
-        <div className="flex flex-col items-center justify-center min-h-screen">
-          <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
-          <p className="text-muted-foreground text-lg">Loading your dashboard...</p>
-        </div>
+        <main className="bg-muted/30 min-h-screen">
+          {/* Hero Banner */}
+          <div className="bg-gradient-to-r from-primary via-secondary to-accent text-white py-12 relative overflow-hidden">
+            <div className="absolute inset-0 bg-grid-white/[0.05] bg-[size:50px_50px]" />
+            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="animate-pulse">
+                <div className="h-8 bg-white/20 rounded-lg w-64 mb-2"></div>
+                <div className="h-6 bg-white/20 rounded-lg w-96"></div>
+              </div>
+            </div>
+          </div>
+          <DashboardSkeleton />
+        </main>
+        <Footer />
       </>
     )
   }
@@ -115,7 +126,7 @@ export default function DashboardPage() {
   return (
     <>
       <Navbar />
-      <main className="bg-muted/30 min-h-screen">
+      <main id="main-content" className="bg-muted/30 min-h-screen">
         {/* Hero Banner */}
         <div className="bg-gradient-to-r from-primary via-secondary to-accent text-white py-12 relative overflow-hidden">
           <div className="absolute inset-0 bg-grid-white/[0.05] bg-[size:50px_50px]" />

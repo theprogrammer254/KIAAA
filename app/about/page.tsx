@@ -7,7 +7,7 @@ export default function AboutPage() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero
           title="About KIAAA"
           subtitle="Empowering the next generation of professionals through meaningful opportunities and community support"

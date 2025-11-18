@@ -66,15 +66,18 @@ export function AdminSidebar() {
     <>
       {/* Mobile Menu Toggle */}
       <button
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-primary text-white rounded-lg shadow-lg"
+        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-primary text-white rounded-lg shadow-lg hover:scale-110 transition-all duration-300 hover:shadow-xl"
         onClick={() => setIsCollapsed(!isCollapsed)}
+        aria-label="Toggle admin sidebar"
       >
-        {isCollapsed ? "☰" : "✕"}
+        <span className="text-lg transition-transform duration-300">
+          {isCollapsed ? "☰" : "✕"}
+        </span>
       </button>
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white border-r border-slate-700 shadow-2xl z-40 transition-all duration-300 ${
+        className={`fixed top-0 left-0 h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white border-r border-slate-700 shadow-2xl z-40 transition-all duration-500 ease-in-out ${
           isCollapsed ? "-translate-x-full lg:translate-x-0 lg:w-20" : "w-72"
         }`}
       >
@@ -82,12 +85,13 @@ export function AdminSidebar() {
           {/* Logo/Header */}
           <div className="p-6 border-b border-slate-700">
             <Link href="/admin" className="flex items-center gap-3 group">
-              <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                <span className="text-white font-bold text-xl">K</span>
+              <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-12 transition-all duration-300 relative overflow-hidden">
+                <span className="text-white font-bold text-xl relative z-10">K</span>
+                <div className="absolute inset-0 bg-gradient-to-br from-purple-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
               {!isCollapsed && (
-                <div>
-                  <h2 className="font-bold text-lg">KIAAA Admin</h2>
+                <div className="transition-all duration-300">
+                  <h2 className="font-bold text-lg group-hover:text-blue-300 transition-colors duration-300">KIAAA Admin</h2>
                   <p className="text-xs text-slate-400">Management Portal</p>
                 </div>
               )}
@@ -96,29 +100,38 @@ export function AdminSidebar() {
 
           {/* Navigation */}
           <nav className="flex-1 overflow-y-auto p-4 space-y-2">
-            {menuItems.map((item) => {
+            {menuItems.map((item, index) => {
               const isActive = pathname === item.href
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all group ${
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 group relative overflow-hidden ${
                     isActive
-                      ? "bg-gradient-to-r from-blue-600 to-purple-600 shadow-lg shadow-blue-500/30"
-                      : "hover:bg-slate-800 hover:translate-x-1"
+                      ? "bg-gradient-to-r from-blue-600 to-purple-600 shadow-lg shadow-blue-500/30 scale-105"
+                      : "hover:bg-slate-800 hover:translate-x-2 hover:shadow-lg hover:shadow-slate-900/50"
                   }`}
                   title={isCollapsed ? item.title : undefined}
+                  style={{
+                    animationDelay: isCollapsed ? '0s' : `${index * 0.1}s`,
+                    animation: !isCollapsed ? `slideInLeft 0.5s ease-out ${index * 0.1}s both` : ''
+                  }}
                 >
-                  <span className="text-2xl flex-shrink-0">{item.icon}</span>
+                  <span className={`text-2xl flex-shrink-0 transition-transform duration-300 ${
+                    isActive ? 'scale-110' : 'group-hover:scale-110 group-hover:rotate-12'
+                  }`}>
+                    {item.icon}
+                  </span>
                   {!isCollapsed && (
                     <div className="flex-1">
-                      <p className="font-semibold">{item.title}</p>
-                      <p className="text-xs text-slate-400">{item.description}</p>
+                      <p className="font-semibold group-hover:text-blue-300 transition-colors duration-300">{item.title}</p>
+                      <p className="text-xs text-slate-400 group-hover:text-slate-300 transition-colors duration-300">{item.description}</p>
                     </div>
                   )}
                   {!isCollapsed && isActive && (
-                    <span className="text-sm">→</span>
+                    <span className="text-sm animate-pulse">→</span>
                   )}
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl" />
                 </Link>
               )
             })}
@@ -129,7 +142,7 @@ export function AdminSidebar() {
             <Link href="/">
               <Button
                 variant="outline"
-                className={`border-slate-600 hover:bg-slate-800 text-white ${
+                className={`border-slate-600 hover:bg-slate-800 text-white transition-all duration-300 hover:scale-105 hover:shadow-lg ${
                   isCollapsed ? "w-12 h-12 p-0" : "w-full"
                 }`}
                 size={isCollapsed ? "icon" : "default"}
@@ -140,7 +153,9 @@ export function AdminSidebar() {
             <Button
               onClick={handleLogout}
               variant="destructive"
-              className={`${isCollapsed ? "w-12 h-12 p-0" : "w-full"}`}
+              className={`transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-red-500/30 ${
+                isCollapsed ? "w-12 h-12 p-0" : "w-full"
+              }`}
               size={isCollapsed ? "icon" : "default"}
             >
               {isCollapsed ? "🚪" : "Logout"}
@@ -148,7 +163,7 @@ export function AdminSidebar() {
             {!isCollapsed && (
               <button
                 onClick={() => setIsCollapsed(true)}
-                className="hidden lg:block w-full text-center text-xs text-slate-400 hover:text-white py-2"
+                className="hidden lg:block w-full text-center text-xs text-slate-400 hover:text-white py-2 transition-colors duration-300 hover:scale-105"
               >
                 Collapse Sidebar ←
               </button>
@@ -158,12 +173,19 @@ export function AdminSidebar() {
       </aside>
 
       {/* Overlay for mobile */}
-      {!isCollapsed && (
-        <div
-          className="lg:hidden fixed inset-0 bg-black/50 z-30"
-          onClick={() => setIsCollapsed(true)}
-        />
-      )}
+      <div
+        className={`lg:hidden fixed inset-0 bg-black/50 z-30 transition-opacity duration-300 ${
+          isCollapsed ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        }`}
+        onClick={() => setIsCollapsed(true)}
+      />
+
+      <style jsx>{`
+        @keyframes slideInLeft {
+          from { opacity: 0; transform: translateX(-20px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+      `}</style>
     </>
   )
 }
