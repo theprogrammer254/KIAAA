@@ -49,27 +49,65 @@ Run the scripts in numerical order:
 supabase db push
 ```
 
-## How the Approval Workflow Works
+## How the Complete Workflow Works
 
-1. **User Registration:**
-   - User signs up → Profile is created with `approval_status = 'pending'`
-   - User can log in but won't have a membership yet
+### 1. User Registration (pending_payment)
+   - User signs up via `/auth/sign-up`
+   - Profile is created with:
+     - `approval_status = 'pending_payment'`
+     - `payment_status = 'unpaid'`
+   - User is redirected to `/auth/payment`
 
-2. **Admin Approval:**
-   - Admin goes to Admin → Users page
-   - Admin sees pending users with an "Approve" button
-   - Admin clicks "Approve"
-   - Profile is updated to `approval_status = 'approved'`
-   - A new record is created in the `memberships` table with:
-     - `user_id`: The approved user's ID
-     - `membership_type`: 'student' (default, can be changed later)
-     - `status`: 'active'
-     - `start_date`: Today's date
+### 2. Payment Confirmation Page
+   - User sees payment instructions (Bank Transfer & M-Pesa)
+   - Payment details displayed:
+     - Amount: KSH 1,000
+     - Bank/Paybill information
+   - User makes payment through their preferred method
+   - User clicks **"I Have Paid"** button
+   - System asks for confirmation with their full name
+   - User confirms → Status updates to:
+     - `payment_status = 'paid'`
+     - `approval_status = 'pending_approval'`
+     - `payment_confirmed_at` is set
+   - User is redirected to `/auth/pending-approval`
 
-3. **Admin Rejection:**
-   - Admin clicks "Reject"
-   - Profile is updated to `approval_status = 'rejected'`
+### 3. Pending Approval Page
+   - User sees a nice waiting screen with:
+     - Payment status: ✅ Paid
+     - Registration status: ⏳ Pending Approval
+     - Timeline showing progress
+     - Auto-refresh every 30 seconds
+   - User waits for admin approval (usually < 24 hours)
+
+### 4. Admin Review & Approval
+   - Admin logs into `/admin/users`
+   - Admin sees users filtered by status:
+     - 💳 Pending Payment (users who haven't paid yet)
+     - ⏳ Pending Approval (paid users waiting for approval)
+   - Admin can only approve users who have **paid**
+   - Admin clicks **"✅ Approve"** button:
+     - Profile updated: `approval_status = 'approved'`
+     - Membership record created in `memberships` table:
+       - `user_id`: Approved user's ID
+       - `membership_type`: 'student' (default)
+       - `status`: 'active'
+       - `start_date`: Today's date
+   - User can now access the dashboard!
+
+### 5. Dashboard Access (approved)
+   - User logs in
+   - Middleware checks:
+     - If `payment_status = 'unpaid'` → Redirect to payment page
+     - If `approval_status ≠ 'approved'` → Redirect to pending approval
+     - If `approval_status = 'approved'` → Allow dashboard access ✅
+   - User can now access all features!
+
+### 6. Admin Rejection (if needed)
+   - Admin clicks **"❌ Reject"** button
+   - Profile updated: `approval_status = 'rejected'`
    - No membership record is created
+   - User sees rejection message on pending approval page
    - Admin can re-approve later if needed
 
 ## Rollback
