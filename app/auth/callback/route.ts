@@ -8,6 +8,26 @@ export async function GET(request: Request) {
   if (code) {
     const supabase = await createClient()
     await supabase.auth.exchangeCodeForSession(code)
+    
+    // Check user's approval status
+    const { data: { user } } = await supabase.auth.getUser()
+    
+    if (user) {
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("approval_status, payment_status")
+        .eq("id", user.id)
+        .single()
+      
+      if (profile) {
+        // Redirect based on status
+        if (profile.payment_status === "unpaid") {
+          return NextResponse.redirect(new URL("/auth/payment", request.url))
+        } else if (profile.approval_status !== "approved") {
+          return NextResponse.redirect(new URL("/auth/pending-approval", request.url))
+        }
+      }
+    }
   }
 
   return NextResponse.redirect(new URL("/dashboard", request.url))

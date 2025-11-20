@@ -59,6 +59,15 @@ export default function DashboardPage() {
       const { data: profileData } = await supabase.from("profiles").select("*").eq("id", user.id).single()
 
       if (profileData) {
+        // Check approval status
+        if (profileData.payment_status === "unpaid") {
+          router.push("/auth/payment")
+          return
+        } else if (profileData.approval_status !== "approved") {
+          router.push("/auth/pending-approval")
+          return
+        }
+        
         setProfile(profileData as UserProfile)
         setEditData(profileData)
       }

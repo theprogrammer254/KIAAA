@@ -46,7 +46,9 @@ export default function SignUpPage() {
         },
       })
       if (error) throw error
-      router.push("/auth/sign-up-success")
+      
+      // Redirect to payment page instead of success page
+      router.push("/auth/payment")
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : "An error occurred")
     } finally {

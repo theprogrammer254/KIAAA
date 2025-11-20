@@ -33,40 +33,52 @@ export default function AdminNewsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-background sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-coffee-brown">Manage News</h1>
-          <Button onClick={() => router.push("/admin")}>Back to Dashboard</Button>
+    <div className="space-y-8">
+      {/* Header */}
+      <div>
+        <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          News & Blog Management
+        </h1>
+        <p className="text-muted-foreground mt-2">
+          Create and manage articles and news content
+        </p>
+      </div>
+
+      <Button onClick={() => router.push("/admin/news/new")} className="mb-4">
+        ✍️ Create New Article
+      </Button>
+
+      {isLoading ? (
+        <div className="flex items-center justify-center h-full min-h-[200px]">
+          <div className="text-center">
+            <div className="inline-block w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mb-2"></div>
+            <p className="text-muted-foreground">Loading articles...</p>
+          </div>
         </div>
-      </header>
-
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <Button onClick={() => router.push("/admin/news/new")} className="mb-8">
-          Create New Article
-        </Button>
-
-        {isLoading ? (
-          <p className="text-muted-foreground">Loading...</p>
-        ) : (
-          <div className="space-y-4">
-            {news.map((article) => (
-              <div key={article.id} className="border border-border rounded-lg p-6 flex justify-between items-start">
+      ) : (
+        <div className="space-y-4">
+          {news.length === 0 ? (
+            <div className="text-center py-12 text-muted-foreground">
+              <p>No articles yet</p>
+            </div>
+          ) : (
+            news.map((article) => (
+              <div key={article.id} className="border border-border rounded-lg p-6 bg-card hover:shadow-md transition-shadow flex justify-between items-start">
                 <div>
                   <h3 className="font-semibold text-lg">{article.title}</h3>
                   <p className="text-muted-foreground">{article.category}</p>
-                  <p className="text-sm text-muted-foreground mt-2">{article.published ? "Published" : "Draft"}</p>
+                  <p className="text-sm text-muted-foreground mt-2">
+                    {article.published ? "🟢 Published" : "📝 Draft"} • {new Date(article.created_at).toLocaleDateString()}
+                  </p>
                 </div>
-                <div className="flex gap-2">
-                  <Button onClick={() => router.push(`/admin/news/${article.id}`)} variant="outline" size="sm">
-                    Edit
-                  </Button>
-                </div>
+                <Button onClick={() => router.push(`/admin/news/${article.id}`)} variant="outline" size="sm">
+                  Edit
+                </Button>
               </div>
-            ))}
-          </div>
-        )}
-      </main>
+            ))
+          )}
+        </div>
+      )}
     </div>
   )
 }

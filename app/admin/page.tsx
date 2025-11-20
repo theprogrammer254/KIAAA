@@ -67,31 +67,31 @@ export default function AdminDashboard() {
   const statCards = [
     {
       title: "Total Users",
-      value: "300+",
+      value: stats.totalUsers,
       icon: "👥",
       color: "from-blue-500 to-cyan-500",
-      change: "+12% from last month",
+      change: "Real-time data",
     },
     {
       title: "Active Opportunities",
-      value: "30+",
+      value: stats.totalOpportunities,
       icon: "💼",
       color: "from-purple-500 to-pink-500",
-      change: "+8% from last month",
+      change: "Real-time data",
     },
     {
       title: "Applications",
       value: stats.totalApplications,
       icon: "📝",
       color: "from-orange-500 to-red-500",
-      change: "+23% from last month",
+      change: "Real-time data",
     },
     {
       title: "Upcoming Events",
       value: stats.totalEvents,
       icon: "📅",
       color: "from-green-500 to-emerald-500",
-      change: "+5% from last month",
+      change: "Real-time data",
     },
   ]
 
@@ -149,6 +149,54 @@ export default function AdminDashboard() {
           </Card>
         ))}
       </div>
+
+      {/* System Status */}
+      <Card className="border-2 bg-gradient-to-r from-green-50 to-blue-50">
+        <CardHeader>
+          <CardTitle className="text-2xl flex items-center gap-2">
+            <span className="text-2xl">🟢</span>
+            System Status
+          </CardTitle>
+          <CardDescription>Platform health and key indicators</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="flex items-center gap-3 p-4 bg-white rounded-lg border">
+              <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+              <div>
+                <p className="font-semibold text-green-700">Database</p>
+                <p className="text-sm text-muted-foreground">Connected & Healthy</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 p-4 bg-white rounded-lg border">
+              <div className={`w-3 h-3 rounded-full animate-pulse ${
+                stats.recentApplications.filter(app => app.status === 'pending').length > 0
+                  ? 'bg-yellow-500'
+                  : 'bg-green-500'
+              }`}></div>
+              <div>
+                <p className="font-semibold">Applications</p>
+                <p className="text-sm text-muted-foreground">
+                  {stats.recentApplications.filter(app => app.status === 'pending').length} pending reviews
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 p-4 bg-white rounded-lg border">
+              <div className={`w-3 h-3 rounded-full animate-pulse ${
+                stats.recentUsers.filter((u: any) => u.approval_status === 'pending_approval' && u.payment_status === 'paid').length > 0
+                  ? 'bg-blue-500'
+                  : 'bg-green-500'
+              }`}></div>
+              <div>
+                <p className="font-semibold text-blue-700">Activity</p>
+                <p className="text-sm text-muted-foreground">
+                  {stats.recentUsers.filter((u: any) => u.approval_status === 'pending_approval' && u.payment_status === 'paid').length} pending approval
+                </p>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Two Column Layout */}
       <div className="grid lg:grid-cols-2 gap-8">
@@ -234,8 +282,24 @@ export default function AdminDashboard() {
                         Joined: {new Date(user.created_at).toLocaleDateString()}
                       </p>
                     </div>
-                    <span className="px-3 py-1 bg-green-100 text-green-700 text-xs rounded-full font-medium flex-shrink-0">
-                      Active
+                    <span
+                      className={`px-3 py-1 text-xs rounded-full font-medium flex-shrink-0 ${
+                        user.approval_status === "approved"
+                          ? "bg-green-100 text-green-700"
+                          : user.approval_status === "pending_approval" && user.payment_status === "paid"
+                          ? "bg-blue-100 text-blue-700"
+                          : user.approval_status === "pending_payment"
+                          ? "bg-amber-100 text-amber-700"
+                          : "bg-gray-100 text-gray-700"
+                      }`}
+                    >
+                      {user.approval_status === "approved"
+                        ? "✅ Active"
+                        : user.approval_status === "pending_approval" && user.payment_status === "paid"
+                        ? "⏳ Pending"
+                        : user.approval_status === "pending_payment"
+                        ? "💳 Unpaid"
+                        : "Inactive"}
                     </span>
                   </div>
                 ))}

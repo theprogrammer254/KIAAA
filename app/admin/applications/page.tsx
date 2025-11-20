@@ -1,4 +1,4 @@
-"use client"
+ter"use client"
 
 import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
@@ -44,21 +44,33 @@ export default function AdminApplicationsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-background sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-coffee-brown">Review Applications</h1>
-          <Button onClick={() => router.push("/admin")}>Back to Dashboard</Button>
-        </div>
-      </header>
+    <div className="space-y-8">
+      {/* Header */}
+      <div>
+        <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          Application Management
+        </h1>
+        <p className="text-muted-foreground mt-2">
+          Review and manage job applications
+        </p>
+      </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {isLoading ? (
-          <p className="text-muted-foreground">Loading...</p>
-        ) : (
-          <div className="space-y-4">
-            {applications.map((app) => (
-              <div key={app.id} className="border border-border rounded-lg p-6">
+      {isLoading ? (
+        <div className="flex items-center justify-center h-full min-h-[400px]">
+          <div className="text-center">
+            <div className="inline-block w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+            <p className="text-muted-foreground">Loading applications...</p>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {applications.length === 0 ? (
+            <div className="text-center py-12 text-muted-foreground">
+              <p>No applications yet</p>
+            </div>
+          ) : (
+            applications.map((app) => (
+              <div key={app.id} className="border border-border rounded-lg p-6 bg-card hover:shadow-md transition-shadow">
                 <div className="flex justify-between items-start mb-4">
                   <div>
                     <h3 className="font-semibold text-lg">{app.opportunities?.title}</h3>
@@ -73,7 +85,7 @@ export default function AdminApplicationsPage() {
                           : "bg-yellow-100 text-yellow-800"
                     }`}
                   >
-                    {app.status}
+                    {app.status || "pending"}
                   </span>
                 </div>
                 <div className="mb-4">
@@ -89,7 +101,7 @@ export default function AdminApplicationsPage() {
                     onClick={() => updateStatus(app.id, "accepted")}
                     variant="outline"
                     size="sm"
-                    className="text-green-600"
+                    className="text-green-600 hover:bg-green-50"
                   >
                     Accept
                   </Button>
@@ -97,16 +109,16 @@ export default function AdminApplicationsPage() {
                     onClick={() => updateStatus(app.id, "rejected")}
                     variant="outline"
                     size="sm"
-                    className="text-red-600"
+                    className="text-red-600 hover:bg-red-50"
                   >
                     Reject
                   </Button>
                 </div>
               </div>
-            ))}
-          </div>
-        )}
-      </main>
+            ))
+          )}
+        </div>
+      )}
     </div>
   )
 }

@@ -1,0 +1,266 @@
+"use client"
+
+import { createClient } from "@/lib/supabase/client"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { useRouter } from "next/navigation"
+import { useEffect, useState } from "react"
+
+export default function PaymentPage() {
+  const [profile, setProfile] = useState<any>(null)
+  const [isLoading, setIsLoading] = useState(true)
+  const [isProcessing, setIsProcessing] = useState(false)
+  const [showConfirmation, setShowConfirmation] = useState(false)
+  const router = useRouter()
+
+  useEffect(() => {
+    const checkProfile = async () => {
+      const supabase = createClient()
+      const { data: { user } } = await supabase.auth.getUser()
+
+      if (!user) {
+        router.push("/auth/login")
+        return
+      }
+
+      const { data: profileData } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", user.id)
+        .single()
+
+      if (profileData) {
+        setProfile(profileData)
+        
+        // Redirect if already paid
+        if (profileData.payment_status === "paid") {
+          if (profileData.approval_status === "approved") {
+            router.push("/dashboard")
+          } else {
+            router.push("/auth/pending-approval")
+          }
+        }
+      }
+
+      setIsLoading(false)
+    }
+
+    checkProfile()
+  }, [router])
+
+  const handleMarkAsPaid = () => {
+    setShowConfirmation(true)
+  }
+
+  const confirmPayment = async () => {
+    setIsProcessing(true)
+    const supabase = createClient()
+
+    // Update payment status
+    const { error } = await supabase
+      .from("profiles")
+      .update({
+        payment_status: "paid",
+        payment_confirmed_at: new Date().toISOString(),
+        approval_status: "pending_approval"
+      })
+      .eq("id", profile.id)
+
+    if (error) {
+      alert("Error updating payment status: " + error.message)
+      setIsProcessing(false)
+      return
+    }
+
+    // Redirect to pending approval page
+    router.push("/auth/pending-approval")
+  }
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="inline-block w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+          <p className="text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center p-4">
+      <div className="w-full max-w-3xl">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <div className="inline-block p-4 bg-white rounded-full shadow-lg mb-4">
+            <span className="text-5xl">💳</span>
+          </div>
+          <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            Registration Payment
+          </h1>
+          <p className="text-muted-foreground text-lg">
+            Complete your registration by confirming your payment
+          </p>
+        </div>
+
+        {!showConfirmation ? (
+          <Card className="border-2 shadow-2xl">
+            <CardHeader className="bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-t-lg">
+              <CardTitle className="text-2xl">Payment Details</CardTitle>
+              <CardDescription className="text-white/90">
+                Please make payment to the following account
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="p-8 space-y-6">
+              {/* Payment Instructions */}
+              <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-6 rounded-lg border-2 border-blue-200">
+                <h3 className="font-bold text-xl mb-4 flex items-center gap-2">
+                  <span>🏦</span>
+                  Bank Transfer Details
+                </h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center p-3 bg-white rounded-lg">
+                    <span className="text-muted-foreground font-medium">Bank Name:</span>
+                    <span className="font-bold">KIAAA Bank</span>
+                  </div>
+                  <div className="flex justify-between items-center p-3 bg-white rounded-lg">
+                    <span className="text-muted-foreground font-medium">Account Number:</span>
+                    <span className="font-bold font-mono">1234567890</span>
+                  </div>
+                  <div className="flex justify-between items-center p-3 bg-white rounded-lg">
+                    <span className="text-muted-foreground font-medium">Account Name:</span>
+                    <span className="font-bold">KIAAA Organization</span>
+                  </div>
+                  <div className="flex justify-between items-center p-3 bg-white rounded-lg">
+                    <span className="text-muted-foreground font-medium">Amount:</span>
+                    <span className="font-bold text-2xl text-green-600">KSH 1,000</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* M-Pesa Payment */}
+              <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-lg border-2 border-green-200">
+                <h3 className="font-bold text-xl mb-4 flex items-center gap-2">
+                  <span>📱</span>
+                  M-Pesa Payment (Alternative)
+                </h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center p-3 bg-white rounded-lg">
+                    <span className="text-muted-foreground font-medium">Paybill Number:</span>
+                    <span className="font-bold font-mono">123456</span>
+                  </div>
+                  <div className="flex justify-between items-center p-3 bg-white rounded-lg">
+                    <span className="text-muted-foreground font-medium">Account Number:</span>
+                    <span className="font-bold font-mono">KIAAA{profile?.id?.slice(0, 6).toUpperCase()}</span>
+                  </div>
+                  <div className="flex justify-between items-center p-3 bg-white rounded-lg">
+                    <span className="text-muted-foreground font-medium">Amount:</span>
+                    <span className="font-bold text-2xl text-green-600">KSH 1,000</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Important Note */}
+              <div className="bg-amber-50 border-2 border-amber-200 rounded-lg p-4">
+                <div className="flex gap-3">
+                  <span className="text-2xl">⚠️</span>
+                  <div>
+                    <h4 className="font-bold text-amber-800 mb-2">Important Notice</h4>
+                    <ul className="text-sm text-amber-700 space-y-1 list-disc list-inside">
+                      <li>Complete the payment using any of the above methods</li>
+                      <li>Click "I Have Paid" button below after making payment</li>
+                      <li>Your payment will be verified by our admin team</li>
+                      <li>You'll receive access once approved (usually within 24 hours)</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Button */}
+              <Button 
+                onClick={handleMarkAsPaid}
+                className="w-full py-6 text-lg font-bold bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
+                size="lg"
+              >
+                ✅ I Have Paid
+              </Button>
+
+              <p className="text-center text-sm text-muted-foreground">
+                Having issues? Contact us at <span className="font-semibold text-primary">support@kiaaa.org</span>
+              </p>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card className="border-2 shadow-2xl">
+            <CardHeader className="bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-t-lg">
+              <CardTitle className="text-2xl">Confirm Payment</CardTitle>
+              <CardDescription className="text-white/90">
+                Please verify your information before submitting
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="p-8 space-y-6">
+              {/* Name Confirmation */}
+              <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-6">
+                <h3 className="font-bold text-lg mb-4 text-center">
+                  Please confirm your full name as registered:
+                </h3>
+                <div className="bg-white p-4 rounded-lg border-2 border-blue-300 text-center">
+                  <p className="text-sm text-muted-foreground mb-1">Full Name:</p>
+                  <p className="text-2xl font-bold text-blue-600">{profile?.full_name || "Not set"}</p>
+                </div>
+                <p className="text-sm text-muted-foreground text-center mt-4">
+                  This name will be used for verification and on your membership certificate.
+                  If incorrect, please update it in your profile settings after approval.
+                </p>
+              </div>
+
+              {/* Confirmation Message */}
+              <div className="bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-purple-200 rounded-lg p-6">
+                <div className="flex gap-3">
+                  <span className="text-3xl">📋</span>
+                  <div>
+                    <h4 className="font-bold text-lg mb-2">What happens next?</h4>
+                    <ul className="text-sm space-y-2 list-disc list-inside text-muted-foreground">
+                      <li>Your payment confirmation will be submitted</li>
+                      <li>Our admin team will verify your payment</li>
+                      <li>You'll be notified once approved (usually within 24 hours)</li>
+                      <li>After approval, you can access your full dashboard</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-4">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowConfirmation(false)}
+                  disabled={isProcessing}
+                  className="flex-1 py-6 text-lg"
+                  size="lg"
+                >
+                  ← Go Back
+                </Button>
+                <Button
+                  onClick={confirmPayment}
+                  disabled={isProcessing}
+                  className="flex-1 py-6 text-lg font-bold bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
+                  size="lg"
+                >
+                  {isProcessing ? (
+                    <>
+                      <div className="inline-block w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                      Processing...
+                    </>
+                  ) : (
+                    "✅ Yes, Confirm Payment"
+                  )}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+    </div>
+  )
+}
