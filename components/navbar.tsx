@@ -9,6 +9,7 @@ import { useEffect, useState } from "react"
 
 export function Navbar() {
   const [user, setUser] = useState<any>(null)
+  const [userRole, setUserRole] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const router = useRouter()
@@ -21,6 +22,20 @@ export function Navbar() {
         data: { user },
       } = await supabase.auth.getUser()
       setUser(user)
+      
+      // Get user role
+      if (user) {
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("role")
+          .eq("id", user.id)
+          .single()
+        
+        if (profile) {
+          setUserRole(profile.role)
+        }
+      }
+      
       setIsLoading(false)
     }
     checkUser()
@@ -82,13 +97,13 @@ export function Navbar() {
               <>
                 {user ? (
                   <>
-                    <Link href="/dashboard">
+                    <Link href={userRole === "admin" ? "/admin" : "/dashboard"}>
                       <Button
                         variant="outline"
                         size="sm"
                         className="font-medium border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-blue-300 hover:scale-105 transition-all duration-300 shadow-sm hover:shadow-md"
                       >
-                        Dashboard
+                        {userRole === "admin" ? "Admin Panel" : "Dashboard"}
                       </Button>
                     </Link>
                     <Button
@@ -183,13 +198,13 @@ export function Navbar() {
                 <div className="pt-3 sm:pt-4 border-t border-gray-200 flex flex-col gap-2 mt-2">
                   {user ? (
                     <>
-                      <Link href="/dashboard" onClick={() => setIsMobileMenuOpen(false)}>
+                      <Link href={userRole === "admin" ? "/admin" : "/dashboard"} onClick={() => setIsMobileMenuOpen(false)}>
                         <Button
                           variant="outline"
                           className="w-full font-medium border-gray-300 text-gray-700 hover:bg-gray-50 hover:scale-105 transition-all duration-300"
                           style={{ animation: isMobileMenuOpen ? 'slideInUp 0.3s ease-out 0.2s both' : '' }}
                         >
-                          Dashboard
+                          {userRole === "admin" ? "Admin Panel" : "Dashboard"}
                         </Button>
                       </Link>
                       <Button

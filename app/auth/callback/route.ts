@@ -9,18 +9,23 @@ export async function GET(request: Request) {
     const supabase = await createClient()
     await supabase.auth.exchangeCodeForSession(code)
     
-    // Check user's approval status
+    // Check user's approval status and role
     const { data: { user } } = await supabase.auth.getUser()
     
     if (user) {
       const { data: profile } = await supabase
         .from("profiles")
-        .select("approval_status, payment_status")
+        .select("approval_status, payment_status, role")
         .eq("id", user.id)
         .single()
       
       if (profile) {
-        // Redirect based on status
+        // Redirect admins to admin panel
+        if (profile.role === "admin") {
+          return NextResponse.redirect(new URL("/admin", request.url))
+        }
+        
+        // Redirect regular users based on status
         if (profile.payment_status === "unpaid") {
           return NextResponse.redirect(new URL("/auth/payment", request.url))
         } else if (profile.approval_status !== "approved") {

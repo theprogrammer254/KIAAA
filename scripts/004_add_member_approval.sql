@@ -47,37 +47,40 @@ $$;
 DROP POLICY IF EXISTS "memberships_select_admin" ON public.memberships;
 CREATE POLICY "memberships_select_admin" ON public.memberships 
 FOR SELECT USING (
-  EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin')
+  (SELECT role FROM public.profiles WHERE id = auth.uid() LIMIT 1) = 'admin'
 );
 
 DROP POLICY IF EXISTS "memberships_insert_admin" ON public.memberships;
 CREATE POLICY "memberships_insert_admin" ON public.memberships 
 FOR INSERT WITH CHECK (
-  EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin')
+  (SELECT role FROM public.profiles WHERE id = auth.uid() LIMIT 1) = 'admin'
 );
 
 DROP POLICY IF EXISTS "memberships_update_admin" ON public.memberships;
 CREATE POLICY "memberships_update_admin" ON public.memberships 
 FOR UPDATE USING (
-  EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin')
+  (SELECT role FROM public.profiles WHERE id = auth.uid() LIMIT 1) = 'admin'
 );
 
 DROP POLICY IF EXISTS "memberships_delete_admin" ON public.memberships;
 CREATE POLICY "memberships_delete_admin" ON public.memberships 
 FOR DELETE USING (
-  EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin')
+  (SELECT role FROM public.profiles WHERE id = auth.uid() LIMIT 1) = 'admin'
 );
 
--- Add admin policy for viewing all profiles
+-- Fix the recursive policy issue by using a direct query instead of EXISTS
+-- This prevents infinite recursion when checking admin status
 DROP POLICY IF EXISTS "profiles_select_admin" ON public.profiles;
 CREATE POLICY "profiles_select_admin" ON public.profiles 
 FOR SELECT USING (
-  EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin')
+  auth.uid() = id OR 
+  (SELECT role FROM public.profiles WHERE id = auth.uid() LIMIT 1) = 'admin'
 );
 
 -- Add admin policy for updating profiles (needed for approval)
 DROP POLICY IF EXISTS "profiles_update_admin" ON public.profiles;
 CREATE POLICY "profiles_update_admin" ON public.profiles 
 FOR UPDATE USING (
-  EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin')
+  auth.uid() = id OR
+  (SELECT role FROM public.profiles WHERE id = auth.uid() LIMIT 1) = 'admin'
 );

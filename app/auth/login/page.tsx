@@ -30,11 +30,38 @@ export default function LoginPage() {
     setError(null)
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
+      const { error, data } = await supabase.auth.signInWithPassword({
         email,
         password,
       })
       if (error) throw error
+      
+      // Check user role to redirect appropriately
+      if (data.user) {
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("role, approval_status, payment_status")
+          .eq("id", data.user.id)
+          .single()
+        
+        if (profile) {
+          // Admins go to admin panel
+          if (profile.role === "admin") {
+            router.push("/admin")
+            return
+          }
+          
+          // Regular users based on their status
+          if (profile.payment_status === "unpaid") {
+            router.push("/auth/payment")
+            return
+          } else if (profile.approval_status !== "approved") {
+            router.push("/auth/pending-approval")
+            return
+          }
+        }
+      }
+      
       router.push("/dashboard")
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : "An error occurred")

@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
@@ -11,6 +12,8 @@ export default function PaymentPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [isProcessing, setIsProcessing] = useState(false)
   const [showConfirmation, setShowConfirmation] = useState(false)
+  const [editedName, setEditedName] = useState("")
+  const [isEditingName, setIsEditingName] = useState(false)
   const router = useRouter()
 
   useEffect(() => {
@@ -31,11 +34,13 @@ export default function PaymentPage() {
 
       if (error) {
         console.error("Error fetching profile:", error)
+        alert("Error loading profile. Please refresh the page.")
+        return
       }
 
       if (profileData) {
-        console.log("Profile data:", profileData) // Debug log
         setProfile(profileData)
+        setEditedName(profileData.full_name || "")
         
         // Redirect if already paid
         if (profileData.payment_status === "paid") {
@@ -58,8 +63,27 @@ export default function PaymentPage() {
   }
 
   const confirmPayment = async () => {
+    if (!editedName.trim()) {
+      alert("Please enter your full name before confirming payment.")
+      return
+    }
+
     setIsProcessing(true)
     const supabase = createClient()
+
+    // First update the full name if it changed
+    if (editedName !== profile.full_name) {
+      const { error: nameError } = await supabase
+        .from("profiles")
+        .update({ full_name: editedName.trim() })
+        .eq("id", profile.id)
+
+      if (nameError) {
+        alert("Error updating name: " + nameError.message)
+        setIsProcessing(false)
+        return
+      }
+    }
 
     // Update payment status
     const { error } = await supabase
@@ -208,22 +232,28 @@ export default function PaymentPage() {
                 <h3 className="font-bold text-lg mb-4 text-center">
                   Please confirm your full name as registered:
                 </h3>
-                <div className="bg-white p-4 rounded-lg border-2 border-blue-300 text-center">
-                  <p className="text-sm text-muted-foreground mb-1">Full Name:</p>
-                  <p className="text-2xl font-bold text-blue-600">
-                    {profile?.full_name || profile?.email?.split('@')[0] || "Not set"}
-                  </p>
-                </div>
-                {!profile?.full_name && (
-                  <div className="mt-4 bg-amber-50 border border-amber-200 rounded-lg p-3">
-                    <p className="text-xs text-amber-700 text-center">
-                      ⚠️ No name found. Please update your profile after approval to add your full name.
-                    </p>
+                <div className="bg-white p-4 rounded-lg border-2 border-blue-300">
+                  <div className="flex items-center gap-4">
+                    <div className="flex-1">
+                      <label className="text-sm text-muted-foreground block mb-2">Full Name:</label>
+                      <Input
+                        value={editedName}
+                        onChange={(e) => setEditedName(e.target.value)}
+                        className="text-lg font-semibold"
+                        placeholder="Enter your full name"
+                      />
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      <p className="mb-1">Current:</p>
+                      <p className="font-medium text-blue-600">
+                        {profile?.full_name || "Not set"}
+                      </p>
+                    </div>
                   </div>
-                )}
+                </div>
                 <p className="text-sm text-muted-foreground text-center mt-4">
-                  This name will be used for verification and on your membership certificate.
-                  {profile?.full_name ? " If incorrect, " : " Please "}update it in your profile settings after approval.
+                  This name will be used for M-Pesa verification and on your membership certificate.
+                  Make sure it matches your M-Pesa registered name exactly.
                 </p>
               </div>
 

@@ -40,11 +40,18 @@ export async function updateSession(request: NextRequest) {
   if (user && request.nextUrl.pathname.startsWith("/dashboard")) {
     const { data: profile } = await supabase
       .from("profiles")
-      .select("approval_status, payment_status")
+      .select("approval_status, payment_status, role")
       .eq("id", user.id)
       .single()
 
     if (profile) {
+      // Redirect admins to admin panel instead of dashboard
+      if (profile.role === "admin") {
+        const url = request.nextUrl.clone()
+        url.pathname = "/admin"
+        return NextResponse.redirect(url)
+      }
+      
       // Redirect to payment if not paid
       if (profile.payment_status === "unpaid" && !request.nextUrl.pathname.startsWith("/auth/payment")) {
         const url = request.nextUrl.clone()
