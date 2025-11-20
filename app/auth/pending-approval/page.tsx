@@ -188,12 +188,13 @@ export default function PendingApprovalPage() {
                   {/* What's Next */}
                   <div className="bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-purple-200 rounded-lg p-6 text-left">
                     <div className="flex gap-3">
-                      <span className="text-3xl">💡</span>
+                      <span className="text-3xl">�</span>
                       <div>
                         <h4 className="font-bold text-lg mb-2">What happens next?</h4>
                         <ul className="text-sm space-y-2 list-disc list-inside text-muted-foreground">
                           <li>Our admin team is reviewing your payment confirmation</li>
-                          <li>You'll receive email notification once approved</li>
+                          <li><strong>You'll receive an email notification</strong> once approved</li>
+                          <li>After approval, <strong>you'll get full access to your dashboard</strong></li>
                           <li>This page will auto-redirect when you're approved</li>
                           <li>Approval usually takes less than 24 hours</li>
                         </ul>

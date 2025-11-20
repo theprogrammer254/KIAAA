@@ -23,13 +23,18 @@ export default function PaymentPage() {
         return
       }
 
-      const { data: profileData } = await supabase
+      const { data: profileData, error } = await supabase
         .from("profiles")
-        .select("*")
+        .select("id, email, full_name, phone, payment_status, approval_status, payment_confirmed_at")
         .eq("id", user.id)
         .single()
 
+      if (error) {
+        console.error("Error fetching profile:", error)
+      }
+
       if (profileData) {
+        console.log("Profile data:", profileData) // Debug log
         setProfile(profileData)
         
         // Redirect if already paid
@@ -105,72 +110,71 @@ export default function PaymentPage() {
 
         {!showConfirmation ? (
           <Card className="border-2 shadow-2xl">
-            <CardHeader className="bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-t-lg">
-              <CardTitle className="text-2xl">Payment Details</CardTitle>
+            <CardHeader className="bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-t-lg">
+              <CardTitle className="text-2xl">M-Pesa Payment</CardTitle>
               <CardDescription className="text-white/90">
-                Please make payment to the following account
+                Complete your registration payment via M-Pesa
               </CardDescription>
             </CardHeader>
             <CardContent className="p-8 space-y-6">
-              {/* Payment Instructions */}
-              <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-6 rounded-lg border-2 border-blue-200">
-                <h3 className="font-bold text-xl mb-4 flex items-center gap-2">
-                  <span>🏦</span>
-                  Bank Transfer Details
-                </h3>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center p-3 bg-white rounded-lg">
-                    <span className="text-muted-foreground font-medium">Bank Name:</span>
-                    <span className="font-bold">KIAAA Bank</span>
-                  </div>
-                  <div className="flex justify-between items-center p-3 bg-white rounded-lg">
-                    <span className="text-muted-foreground font-medium">Account Number:</span>
-                    <span className="font-bold font-mono">1234567890</span>
-                  </div>
-                  <div className="flex justify-between items-center p-3 bg-white rounded-lg">
-                    <span className="text-muted-foreground font-medium">Account Name:</span>
-                    <span className="font-bold">KIAAA Organization</span>
-                  </div>
-                  <div className="flex justify-between items-center p-3 bg-white rounded-lg">
-                    <span className="text-muted-foreground font-medium">Amount:</span>
-                    <span className="font-bold text-2xl text-green-600">KSH 1,000</span>
-                  </div>
-                </div>
-              </div>
-
               {/* M-Pesa Payment */}
               <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-lg border-2 border-green-200">
-                <h3 className="font-bold text-xl mb-4 flex items-center gap-2">
+                <h3 className="font-bold text-2xl mb-4 flex items-center gap-2">
                   <span>📱</span>
-                  M-Pesa Payment (Alternative)
+                  M-Pesa Payment Instructions
                 </h3>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center p-3 bg-white rounded-lg">
+                <div className="space-y-4">
+                  <div className="bg-white p-4 rounded-lg border-2 border-green-300">
+                    <p className="text-sm text-muted-foreground mb-2 font-medium">Step 1: Go to M-Pesa Menu</p>
+                    <p className="text-lg font-semibold">Select "Lipa Na M-Pesa" → "Paybill"</p>
+                  </div>
+                  
+                  <div className="flex justify-between items-center p-4 bg-white rounded-lg border-2 border-green-300">
                     <span className="text-muted-foreground font-medium">Paybill Number:</span>
-                    <span className="font-bold font-mono">123456</span>
+                    <span className="font-bold font-mono text-2xl text-green-600">123456</span>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-white rounded-lg">
+                  
+                  <div className="flex justify-between items-center p-4 bg-white rounded-lg border-2 border-green-300">
                     <span className="text-muted-foreground font-medium">Account Number:</span>
-                    <span className="font-bold font-mono">KIAAA{profile?.id?.slice(0, 6).toUpperCase()}</span>
+                    <span className="font-bold font-mono text-xl text-green-600">KIAAA{profile?.id?.slice(0, 6).toUpperCase()}</span>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-white rounded-lg">
+                  
+                  <div className="flex justify-between items-center p-4 bg-white rounded-lg border-2 border-green-300">
                     <span className="text-muted-foreground font-medium">Amount:</span>
-                    <span className="font-bold text-2xl text-green-600">KSH 1,000</span>
+                    <span className="font-bold text-3xl text-green-600">KSH 1,000</span>
+                  </div>
+
+                  <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                    <p className="text-sm font-medium text-blue-800">
+                      💡 You will receive an M-Pesa confirmation SMS after successful payment
+                    </p>
                   </div>
                 </div>
               </div>
 
               {/* Important Note */}
-              <div className="bg-amber-50 border-2 border-amber-200 rounded-lg p-4">
+              <div className="bg-gradient-to-r from-blue-50 to-purple-50 border-2 border-blue-200 rounded-lg p-6">
                 <div className="flex gap-3">
-                  <span className="text-2xl">⚠️</span>
+                  <span className="text-3xl">📧</span>
                   <div>
-                    <h4 className="font-bold text-amber-800 mb-2">Important Notice</h4>
-                    <ul className="text-sm text-amber-700 space-y-1 list-disc list-inside">
-                      <li>Complete the payment using any of the above methods</li>
-                      <li>Click "I Have Paid" button below after making payment</li>
-                      <li>Your payment will be verified by our admin team</li>
-                      <li>You'll receive access once approved (usually within 24 hours)</li>
+                    <h4 className="font-bold text-lg mb-3">What Happens Next?</h4>
+                    <ul className="text-sm space-y-2">
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-600 font-bold">✓</span>
+                        <span>Complete the M-Pesa payment using the details above</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-600 font-bold">✓</span>
+                        <span>Click "I Have Paid" button below to confirm your payment</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-600 font-bold">✓</span>
+                        <span><strong>You'll receive an email</strong> once your payment is verified by our admin team</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-green-600 font-bold">✓</span>
+                        <span>After approval, <strong>you'll get full access to your dashboard</strong> (usually within 24 hours)</span>
+                      </li>
                     </ul>
                   </div>
                 </div>
@@ -206,11 +210,20 @@ export default function PaymentPage() {
                 </h3>
                 <div className="bg-white p-4 rounded-lg border-2 border-blue-300 text-center">
                   <p className="text-sm text-muted-foreground mb-1">Full Name:</p>
-                  <p className="text-2xl font-bold text-blue-600">{profile?.full_name || "Not set"}</p>
+                  <p className="text-2xl font-bold text-blue-600">
+                    {profile?.full_name || profile?.email?.split('@')[0] || "Not set"}
+                  </p>
                 </div>
+                {!profile?.full_name && (
+                  <div className="mt-4 bg-amber-50 border border-amber-200 rounded-lg p-3">
+                    <p className="text-xs text-amber-700 text-center">
+                      ⚠️ No name found. Please update your profile after approval to add your full name.
+                    </p>
+                  </div>
+                )}
                 <p className="text-sm text-muted-foreground text-center mt-4">
                   This name will be used for verification and on your membership certificate.
-                  If incorrect, please update it in your profile settings after approval.
+                  {profile?.full_name ? " If incorrect, " : " Please "}update it in your profile settings after approval.
                 </p>
               </div>
 
