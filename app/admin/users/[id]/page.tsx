@@ -108,7 +108,7 @@ export default function UserDetailPage() {
       .order("created_at", { ascending: false })
 
     if (appsData) {
-      setApplications(appsData as Application[])
+      setApplications(appsData as unknown as Application[])
     }
 
     // Fetch event registrations
@@ -119,7 +119,7 @@ export default function UserDetailPage() {
       .order("registered_at", { ascending: false })
 
     if (eventsData) {
-      setEvents(eventsData as EventRegistration[])
+      setEvents(eventsData as unknown as EventRegistration[])
     }
 
     setIsLoading(false)
