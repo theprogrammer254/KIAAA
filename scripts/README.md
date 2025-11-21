@@ -14,8 +14,41 @@ Run the scripts in numerical order:
 2. `002_create_rls_policies.sql` - Sets up Row Level Security policies
 3. `003_create_profile_trigger.sql` - Creates profile auto-creation trigger
 4. `004_add_member_approval.sql` - Adds member approval workflow
+5. `005_hotfix_rls_policies.sql` - Fixes RLS policy issues
+6. `006_create_news_trigger.sql` - Creates news article management triggers
 
-## Latest Migration: Member Approval Workflow with Payment (004)
+## Latest Migration: News Article Management Triggers (006)
+
+### What it does:
+
+1. **Auto-updates `updated_at` timestamp:**
+   - Automatically sets `updated_at` to current timestamp whenever news articles are created or modified
+   - Ensures accurate tracking of when articles were last edited
+
+2. **Validates slug uniqueness:**
+   - Prevents duplicate slugs across all news articles
+   - Throws an error if an admin tries to create/update an article with an existing slug
+   - Maintains clean, SEO-friendly URLs
+
+3. **Handles article deletion:**
+   - Provides a framework for cleanup operations when articles are deleted
+   - Can be extended to automatically remove associated files from storage
+   - Logs deletion events for audit purposes
+
+### How to run:
+
+#### Option 1: Supabase Dashboard (Recommended)
+1. Go to your Supabase project dashboard
+2. Navigate to SQL Editor
+3. Copy and paste the contents of `006_create_news_trigger.sql`
+4. Click "Run"
+
+#### Option 2: Supabase CLI
+```bash
+supabase db push
+```
+
+## Previous Migration: Member Approval Workflow with Payment (004)
 
 ### What it does:
 

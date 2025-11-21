@@ -380,6 +380,13 @@ export default function AdminUsersPage() {
                       </td>
                       <td className="p-4">
                         <div className="flex gap-2 flex-wrap">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => window.location.href = `/admin/users/${user.id}`}
+                          >
+                            👁️ View Details
+                          </Button>
                           {user.approval_status === "pending_payment" && (
                             <span className="text-xs text-muted-foreground italic">
                               Waiting for payment...
@@ -404,15 +411,6 @@ export default function AdminUsersPage() {
                               </Button>
                             </>
                           )}
-                          {user.approval_status === "approved" && (
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => alert("View user details (to be implemented)")}
-                            >
-                              👁️ View
-                            </Button>
-                          )}
                           {user.approval_status === "rejected" && (
                             <Button
                               variant="outline"
@@ -420,15 +418,6 @@ export default function AdminUsersPage() {
                               onClick={() => approveMember(user.id)}
                             >
                               🔄 Re-approve
-                            </Button>
-                          )}
-                          {user.role !== "admin" && (
-                            <Button
-                              variant="destructive"
-                              size="sm"
-                              onClick={() => deleteUser(user.id)}
-                            >
-                              🗑️ Delete
                             </Button>
                           )}
                         </div>
