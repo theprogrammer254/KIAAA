@@ -54,6 +54,15 @@ export default function HomePage() {
                     Get Started
                   </Button>
                 </Link>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdixo9EaEHaM6lFgINL-D8Q32iGYRCq_mqKv1npLm-x1Xv7-Q/viewform?usp=header" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="w-full sm:w-auto border-2 border-purple-600 text-purple-600 hover:bg-purple-50 bg-white text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6"
+                  >
+                    Join as Member
+                  </Button>
+                </a>
               </div>
 
               {/* Trust indicators */}
