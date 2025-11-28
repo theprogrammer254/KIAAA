@@ -8,7 +8,7 @@ const geistSans = Geist({ subsets: ["latin"], variable: "--font-sans" })
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata = {
-  title: "KIAAA - Kenya Internship and Attachment Association",
+  title: "KIAA - Kenya Internship and Attachment Association",
   description: "Connect with internship and attachment opportunities in Kenya",
     generator: 'v0.app'
 }

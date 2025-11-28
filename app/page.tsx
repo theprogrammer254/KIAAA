@@ -156,7 +156,7 @@ export default function HomePage() {
                   </div>
                   <h3 className="text-xl font-bold text-white mb-2">Networking Events</h3>
                   <p className="text-white/90 leading-relaxed">
-                    Connect with peers, mentors, and employers at exclusive KIAAA events
+                    Connect with peers, mentors, and employers at exclusive KIAA events
                   </p>
                 </div>
               </div>
@@ -321,7 +321,7 @@ export default function HomePage() {
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 dark:text-white">What Our Members Say</h2>
               <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-                Join thousands of successful professionals who started their journey with KIAAA
+                Join thousands of successful professionals who started their journey with KIAA
               </p>
             </div>
 
@@ -331,7 +331,7 @@ export default function HomePage() {
                   name: "Sarah Mwangi",
                   role: "Software Developer",
                   company: "Tech Corp Kenya",
-                  testimonial: "KIAAA helped me land my dream internship! The platform is easy to use and the opportunities are genuine.",
+                  testimonial: "KIAA helped me land my dream internship! The platform is easy to use and the opportunities are genuine.",
                   rating: 5,
                   gradient: "from-emerald-400 to-cyan-400"
                 },
@@ -339,7 +339,7 @@ export default function HomePage() {
                   name: "James Omondi",
                   role: "Marketing Intern",
                   company: "Creative Agency",
-                  testimonial: "The networking events organized by KIAAA opened so many doors for me. Highly recommend!",
+                  testimonial: "The networking events organized by KIAA opened so many doors for me. Highly recommend!",
                   rating: 5,
                   gradient: "from-amber-400 to-orange-400"
                 },
@@ -347,7 +347,7 @@ export default function HomePage() {
                   name: "Grace Wanjiru",
                   role: "Data Analyst",
                   company: "Finance Solutions",
-                  testimonial: "From application to placement, the entire process was smooth. Thank you KIAAA!",
+                  testimonial: "From application to placement, the entire process was smooth. Thank you KIAA!",
                   rating: 5,
                   gradient: "from-violet-400 to-purple-400"
                 },
@@ -387,7 +387,7 @@ export default function HomePage() {
               <span className="block bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">Journey?</span>
             </h2>
             <p className="text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
-              Join thousands of professionals who have found their dream opportunities through KIAAA. Your career transformation starts here.
+              Join thousands of professionals who have found their dream opportunities through KIAA. Your career transformation starts here.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/auth/sign-up" className="w-full sm:w-auto">

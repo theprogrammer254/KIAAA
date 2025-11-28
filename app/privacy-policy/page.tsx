@@ -12,7 +12,7 @@ export default function PrivacyPolicyPage() {
       content: (
         <>
           <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-            Welcome to the Kenya Internship and Attachment Association (KIAAA) Privacy Policy. This policy describes how we collect, use, disclose, and safeguard your information when you visit our website and use our services.
+            Welcome to the Kenya Internship and Attachment Association (KIAA) Privacy Policy. This policy describes how we collect, use, disclose, and safeguard your information when you visit our website and use our services.
           </p>
           <p className="text-gray-600 dark:text-gray-300 leading-relaxed mt-4">
             By using our services, you agree to the collection and use of information in accordance with this policy.

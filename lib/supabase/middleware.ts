@@ -44,14 +44,7 @@ export async function updateSession(request: NextRequest) {
       .eq("id", user.id)
       .single()
 
-    if (profile) {
-      // Redirect admins to admin panel instead of dashboard
-      if (profile.role === "admin") {
-        const url = request.nextUrl.clone()
-        url.pathname = "/admin"
-        return NextResponse.redirect(url)
-      }
-      
+    if (profile && profile.role !== "admin") {
       // Redirect to payment if not paid
       if (profile.payment_status === "unpaid") {
         const url = request.nextUrl.clone()

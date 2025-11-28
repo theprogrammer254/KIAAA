@@ -40,7 +40,7 @@ export function Footer() {
                 <div className="absolute inset-0 bg-gradient-to-br from-cyan-500 to-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
               <span className="font-bold text-lg sm:text-xl text-white group-hover:text-emerald-400 transition-colors duration-300">
-                KIAAA
+                KIAA
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
@@ -114,7 +114,7 @@ export function Footer() {
               ))}
               <li>
                 <a
-                  href="/KIAAA_Constitution_Public_Version.pdf"
+                  href="/KIAA_Constitution_Public_Version.pdf"
                   download
                   className="text-slate-400 hover:text-emerald-400 transition-all duration-300 flex items-center gap-2 group hover:translate-x-1"
                 >

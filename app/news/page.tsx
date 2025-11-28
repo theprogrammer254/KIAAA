@@ -112,7 +112,7 @@ export default function NewsPage() {
               News & <span className="bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-400 bg-clip-text text-transparent">Insights</span>
             </h1>
             <p className="text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
-              Stay updated with the latest career insights, success stories, and announcements from KIAAA
+              Stay updated with the latest career insights, success stories, and announcements from KIAA
             </p>
           </div>
         </section>

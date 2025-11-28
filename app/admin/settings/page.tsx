@@ -104,7 +104,7 @@ export default function AdminSettingsPage() {
                   <div className="space-y-4">
                     <div>
                       <Label htmlFor="siteName">Site Name</Label>
-                      <Input id="siteName" defaultValue="KIAAA" placeholder="Site name" />
+                      <Input id="siteName" defaultValue="KIAA" placeholder="Site name" />
                     </div>
                     <div>
                       <Label htmlFor="siteDescription">Site Description</Label>
@@ -117,7 +117,7 @@ export default function AdminSettingsPage() {
                     </div>
                     <div>
                       <Label htmlFor="contactEmail">Contact Email</Label>
-                      <Input id="contactEmail" type="email" defaultValue="info@kiaaa.co.ke" />
+                      <Input id="contactEmail" type="email" defaultValue="info@kiaa.co.ke" />
                     </div>
                     <div>
                       <Label htmlFor="timezone">Timezone</Label>
@@ -298,11 +298,11 @@ export default function AdminSettingsPage() {
                     </div>
                     <div>
                       <Label htmlFor="fromEmail">From Email</Label>
-                      <Input id="fromEmail" type="email" defaultValue="noreply@kiaaa.co.ke" />
+                      <Input id="fromEmail" type="email" defaultValue="noreply@kiaa.co.ke" />
                     </div>
                     <div>
                       <Label htmlFor="fromName">From Name</Label>
-                      <Input id="fromName" defaultValue="KIAAA" />
+                      <Input id="fromName" defaultValue="KIAA" />
                     </div>
 
                     <Button variant="outline" className="w-full">

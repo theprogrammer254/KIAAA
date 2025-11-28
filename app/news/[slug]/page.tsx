@@ -32,7 +32,7 @@ Your resume should highlight relevant experience, education, and skills. Tailor 
 
 ## 3. Networking and Building Connections
 
-Networking is crucial in Kenya's job market. Attend industry events, join professional groups like KIAAA, and connect with alumni. LinkedIn is a powerful tool for professional networking.
+Networking is crucial in Kenya's job market. Attend industry events, join professional groups like KIAA, and connect with alumni. LinkedIn is a powerful tool for professional networking.
 
 ## 4. Job Search Strategies
 
@@ -71,16 +71,16 @@ To stay competitive, focus on continuous learning and adaptability.`,
   {
     id: "3",
     title: "From Campus to Corporate: How KIAA Helped Me Land My Dream Job",
-    slug: "campus-corporate-kiaaa-success-story",
+    slug: "campus-corporate-kiaa-success-story",
     content: `My journey from university to my first corporate role was challenging, but KIAA provided the support I needed.
 
-As a computer science graduate, I struggled to find relevant opportunities. Through KIAAA's mentorship program, I connected with industry professionals who guided my career path.
+As a computer science graduate, I struggled to find relevant opportunities. Through KIAA's mentorship program, I connected with industry professionals who guided my career path.
 
 The internship database helped me find meaningful opportunities, and the skill development workshops improved my technical abilities.
 
 Networking events led to valuable connections, and the application tracking system kept me organized.
 
-Today, I'm thriving in my role at a leading tech company, and I credit KIAAA for providing the foundation for my success.`,
+Today, I'm thriving in my role at a leading tech company, and I credit KIAA for providing the foundation for my success.`,
     category: "news",
     created_at: "2024-03-10T00:00:00Z",
     author: "Michael Oduya"

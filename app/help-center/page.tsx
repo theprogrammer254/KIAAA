@@ -23,7 +23,7 @@ export default function HelpCenterPage() {
               Help <span className="bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-400 bg-clip-text text-transparent">Center</span>
             </h1>
             <p className="text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
-              Find answers to common questions and get the support you need to make the most of KIAAA.
+              Find answers to common questions and get the support you need to make the most of KIAA.
             </p>
           </div>
         </section>
@@ -61,7 +61,7 @@ export default function HelpCenterPage() {
                 { title: "Finding Opportunities", description: "Discover and apply for internships and attachments", icon: "🔍", color: "from-violet-500 to-purple-500", questions: ["How to search opportunities?", "Application process", "Resume tips"] },
                 { title: "Account & Profile", description: "Manage your account settings and profile information", icon: "👤", color: "from-amber-500 to-orange-500", questions: ["Update profile", "Change password", "Privacy settings"] },
                 { title: "Applications", description: "Track and manage your job applications", icon: "📋", color: "from-cyan-500 to-blue-500", questions: ["Check application status", "Withdraw application", "Interview tips"] },
-                { title: "Events & Networking", description: "Learn about KIAAA events and networking opportunities", icon: "🤝", color: "from-emerald-500 to-teal-500", questions: ["Register for events", "Networking tips", "Event calendar"] },
+                { title: "Events & Networking", description: "Learn about KIAA events and networking opportunities", icon: "🤝", color: "from-emerald-500 to-teal-500", questions: ["Register for events", "Networking tips", "Event calendar"] },
                 { title: "Technical Support", description: "Get help with technical issues and platform features", icon: "⚙️", color: "from-slate-500 to-slate-700", questions: ["Login issues", "Mobile app", "Report a bug"] }
               ].map((category, index) => (
                 <Card key={index} className="group hover:shadow-2xl hover:shadow-slate-200/50 dark:hover:shadow-slate-900/50 transition-all duration-500 hover:-translate-y-1 border-0 bg-white dark:bg-slate-800 overflow-hidden">

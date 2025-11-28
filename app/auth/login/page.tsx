@@ -126,7 +126,7 @@ export default function LoginPage() {
                 </div>
                 <div>
                   <h1 className="text-5xl font-bold bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
-                    KIAAA
+                    KIAA
                   </h1>
                   <p className="text-emerald-200 text-lg mt-1">Kenya Internship & Attachment Association</p>
                 </div>
@@ -189,7 +189,7 @@ export default function LoginPage() {
                 </div>
                 <div>
                   <h1 className="text-3xl font-bold bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent">
-                    KIAAA
+                    KIAA
                   </h1>
                   <p className="text-sm text-slate-500 dark:text-slate-400">Kenya Internship & Attachment Association</p>
                 </div>

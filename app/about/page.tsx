@@ -19,7 +19,7 @@ export default function AboutPage() {
               <span className="text-emerald-300 font-medium">Our Story</span>
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight">
-              About <span className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-400 bg-clip-text text-transparent">KIAAA</span>
+              About <span className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-400 bg-clip-text text-transparent">KIAA</span>
             </h1>
             <p className="text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
               Empowering the next generation of professionals through meaningful opportunities and community support
@@ -43,7 +43,7 @@ export default function AboutPage() {
                 
                 <div className="space-y-6">
                   <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-                    The Kenya Internship and Attachment Association (KIAAA) is dedicated to bridging the gap between talented students and professionals with meaningful career opportunities.
+                    The Kenya Internship and Attachment Association (KIAA) is dedicated to bridging the gap between talented students and professionals with meaningful career opportunities.
                   </p>
                   <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
                     We believe that every individual deserves access to quality internship and attachment programs that provide real-world experience, professional growth, and lasting connections.
@@ -155,7 +155,7 @@ export default function AboutPage() {
                     <h3 className="text-2xl font-bold text-white mb-2">Policarp Orenda</h3>
                     <p className="text-emerald-400 font-medium mb-4">Founder and Managing Director</p>
                     <p className="text-slate-300 leading-relaxed">
-                      Policarp Orenda is the visionary Founder and Managing Director of KIAAA, dedicated to bridging the gap between talented youth and meaningful career opportunities in Kenya. As CEO of Aniwise, he drives innovative community solutions that create lasting positive impact.
+                      Policarp Orenda is the visionary Founder and Managing Director of KIAA, dedicated to bridging the gap between talented youth and meaningful career opportunities in Kenya. As CEO of Aniwise, he drives innovative community solutions that create lasting positive impact.
                     </p>
                   </div>
                 </div>

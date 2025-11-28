@@ -1,4 +1,4 @@
-# KIAAA Web System
+# KIAA Web System
 
 *Automatically synced with your [v0.app](https://v0.app) deployments*
 

@@ -160,7 +160,7 @@ export default function PaymentPage() {
                   
                   <div className="flex justify-between items-center p-4 bg-white rounded-lg border-2 border-green-300">
                     <span className="text-muted-foreground font-medium">Account Number:</span>
-                    <span className="font-bold font-mono text-xl text-green-600">KIAAA{profile?.id?.slice(0, 6).toUpperCase()}</span>
+                    <span className="font-bold font-mono text-xl text-green-600">KIAA{profile?.id?.slice(0, 6).toUpperCase()}</span>
                   </div>
                   
                   <div className="flex justify-between items-center p-4 bg-white rounded-lg border-2 border-green-300">

@@ -118,7 +118,7 @@ export default function SignUpPage() {
                 </div>
                 <div>
                   <h1 className="text-5xl font-bold bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">
-                    KIAAA
+                    KIAA
                   </h1>
                   <p className="text-emerald-200 text-lg mt-1">Kenya Internship & Attachment Association</p>
                 </div>
@@ -181,7 +181,7 @@ export default function SignUpPage() {
                 </div>
                 <div>
                   <h1 className="text-3xl font-bold bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent">
-                    KIAAA
+                    KIAA
                   </h1>
                   <p className="text-sm text-slate-500 dark:text-slate-400">Kenya Internship & Attachment Association</p>
                 </div>
@@ -192,7 +192,7 @@ export default function SignUpPage() {
               <CardHeader className="space-y-4 pb-6">
                 <div className="text-center">
                   <CardTitle className="text-4xl font-bold bg-gradient-to-r from-emerald-600 to-cyan-600 bg-clip-text text-transparent">
-                    Join KIAAA
+                    Join KIAA
                   </CardTitle>
                   <CardDescription className="text-lg text-slate-600 dark:text-slate-400 mt-2">
                     Create your account and start your journey

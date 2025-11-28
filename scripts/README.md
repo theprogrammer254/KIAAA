@@ -1,6 +1,6 @@
 # Database Migration Scripts
 
-This folder contains SQL migration scripts for the KIAAA platform.
+This folder contains SQL migration scripts for the KIAA platform.
 
 ## Running Migrations
 

@@ -75,7 +75,7 @@ export function DashboardSidebar({ user }: SidebarProps) {
               K
             </div>
             {!collapsed && (
-              <span className="font-bold text-slate-900 dark:text-white">KIAAA</span>
+              <span className="font-bold text-slate-900 dark:text-white">KIAA</span>
             )}
           </Link>
         </div>

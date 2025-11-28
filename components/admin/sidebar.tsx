@@ -120,7 +120,7 @@ export function AdminSidebar() {
             </div>
             {!isCollapsed && (
               <div>
-                <h2 className="font-bold text-white">KIAAA Admin</h2>
+                <h2 className="font-bold text-white">KIAA Admin</h2>
                 <p className="text-xs text-slate-400">Management Portal</p>
               </div>
             )}

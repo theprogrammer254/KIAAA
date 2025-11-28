@@ -6,8 +6,8 @@ import type { Metadata } from "next"
 import { BookOpen, TrendingUp, Award, Lightbulb, FileText, Users, ArrowRight, Clock, Calendar } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "KIAAA Blog - Career Insights, Industry Trends & Success Stories",
-  description: "Stay updated with the latest career advice, industry insights, success stories, and skill development tips from KIAAA.",
+  title: "KIAA Blog - Career Insights, Industry Trends & Success Stories",
+  description: "Stay updated with the latest career advice, industry insights, success stories, and skill development tips from KIAA.",
 }
 
 const articles = [
@@ -65,7 +65,7 @@ const articles = [
     title: "From Intern to Manager: Mary's Inspiring Journey",
     excerpt: "How Mary Achieng turned her internship into a thriving career at one of Kenya's leading tech companies.",
     category: "Success Stories",
-    author: "KIAAA Team",
+    author: "KIAA Team",
     date: "2024-03-05",
     readTime: "4 min read",
     featured: false,
@@ -102,7 +102,7 @@ const categories = [
   },
   {
     name: "Success Stories",
-    description: "Inspiring journeys of KIAAA members",
+    description: "Inspiring journeys of KIAA members",
     count: 1,
     icon: Award,
     gradient: "from-amber-500 to-orange-500"
@@ -175,7 +175,7 @@ export default function BlogPage() {
                 <span className="text-sm font-medium text-amber-400">Career Insights & Stories</span>
               </div>
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6">
-                KIAAA <span className="bg-gradient-to-r from-amber-400 to-emerald-400 bg-clip-text text-transparent">Blog</span>
+                KIAA <span className="bg-gradient-to-r from-amber-400 to-emerald-400 bg-clip-text text-transparent">Blog</span>
               </h1>
               <p className="text-xl text-gray-300 max-w-2xl mx-auto">
                 Insights, tips, and stories from the world of internships, careers, and professional development in Kenya.

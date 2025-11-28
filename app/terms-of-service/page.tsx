@@ -11,7 +11,7 @@ export default function TermsOfServicePage() {
       icon: FileCheck,
       content: (
         <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-          By accessing and using the Kenya Internship and Attachment Association (KIAAA) website and services, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
+          By accessing and using the Kenya Internship and Attachment Association (KIAA) website and services, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
         </p>
       )
     },
@@ -22,7 +22,7 @@ export default function TermsOfServicePage() {
       content: (
         <>
           <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-            KIAAA provides a platform that connects students, graduates, and job seekers with internship and attachment opportunities in Kenya. Our services include:
+            KIAA provides a platform that connects students, graduates, and job seekers with internship and attachment opportunities in Kenya. Our services include:
           </p>
           <ul className="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2">
             <li>Job and internship listings</li>
@@ -92,9 +92,9 @@ export default function TermsOfServicePage() {
             You retain ownership of content you submit to our platform. By submitting content, you grant us a non-exclusive, worldwide, royalty-free license to use, display, and distribute your content in connection with our services.
           </p>
 
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">KIAAA Content</h3>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">KIAA Content</h3>
           <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-            All content on our website, including text, graphics, logos, and software, is the property of KIAAA or its content suppliers and is protected by intellectual property laws.
+            All content on our website, including text, graphics, logos, and software, is the property of KIAA or its content suppliers and is protected by intellectual property laws.
           </p>
         </>
       )
@@ -106,7 +106,7 @@ export default function TermsOfServicePage() {
       content: (
         <>
           <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-            To the fullest extent permitted by law, KIAAA shall not be liable for:
+            To the fullest extent permitted by law, KIAA shall not be liable for:
           </p>
           <ul className="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2">
             <li>Any indirect, incidental, special, or consequential damages</li>
@@ -173,7 +173,7 @@ export default function TermsOfServicePage() {
                 Terms of Service
               </h1>
               <p className="text-xl text-gray-300 max-w-2xl mx-auto mb-4">
-                The rules and guidelines for using KIAAA services and platform.
+                The rules and guidelines for using KIAA services and platform.
               </p>
               <p className="text-sm text-gray-400">
                 Last updated: March 15, 2024

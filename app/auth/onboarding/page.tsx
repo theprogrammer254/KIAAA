@@ -397,7 +397,7 @@ export default function OnboardingPage() {
           <div className="text-center mb-8">
             <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-2 mb-4">
               <Sparkles className="w-4 h-4 text-emerald-500" />
-              <span className="text-sm font-medium text-emerald-600 dark:text-emerald-400">Welcome to KIAAA</span>
+              <span className="text-sm font-medium text-emerald-600 dark:text-emerald-400">Welcome to KIAA</span>
             </div>
             <h1 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-2">
               Complete Your Profile

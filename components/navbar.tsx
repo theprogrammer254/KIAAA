@@ -66,7 +66,7 @@ export function Navbar() {
               <div className="absolute inset-0 bg-gradient-to-br from-cyan-500 to-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </div>
             <span className="font-bold text-lg sm:text-xl text-slate-900 dark:text-white hidden sm:inline group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors duration-300">
-              KIAAA
+              KIAA
             </span>
           </Link>
 
