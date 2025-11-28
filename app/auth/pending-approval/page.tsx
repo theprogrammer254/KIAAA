@@ -32,7 +32,12 @@ export default function PendingApprovalPage() {
         
         // Redirect based on status
         if (profileData.approval_status === "approved") {
-          router.push("/dashboard")
+          // If approved but onboarding not completed, go to onboarding
+          if (!profileData.onboarding_completed) {
+            router.push("/auth/onboarding")
+          } else {
+            router.push("/dashboard")
+          }
         } else if (profileData.payment_status === "unpaid") {
           router.push("/auth/payment")
         }

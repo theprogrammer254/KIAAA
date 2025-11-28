@@ -21,7 +21,7 @@ export default async function DashboardLayout({
     .single()
 
   // Redirect based on status
-  if (profile?.approval_status === "pending_payment") {
+  if (profile?.payment_status === "unpaid") {
     redirect("/auth/payment")
   }
   if (profile?.approval_status === "pending_approval") {
@@ -32,6 +32,10 @@ export default async function DashboardLayout({
   }
   if (profile?.role === "admin") {
     redirect("/admin")
+  }
+  // Redirect to onboarding if not completed
+  if (profile?.approval_status === "approved" && !profile?.onboarding_completed) {
+    redirect("/auth/onboarding")
   }
 
   return (

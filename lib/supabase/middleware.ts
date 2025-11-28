@@ -36,11 +36,11 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url)
   }
 
-  // Check approval status for dashboard access
+  // Check approval status and onboarding for dashboard access
   if (user && request.nextUrl.pathname.startsWith("/dashboard")) {
     const { data: profile } = await supabase
       .from("profiles")
-      .select("approval_status, payment_status, role")
+      .select("approval_status, payment_status, role, onboarding_completed")
       .eq("id", user.id)
       .single()
 
@@ -53,17 +53,62 @@ export async function updateSession(request: NextRequest) {
       }
       
       // Redirect to payment if not paid
-      if (profile.payment_status === "unpaid" && !request.nextUrl.pathname.startsWith("/auth/payment")) {
+      if (profile.payment_status === "unpaid") {
         const url = request.nextUrl.clone()
         url.pathname = "/auth/payment"
         return NextResponse.redirect(url)
       }
 
       // Redirect to pending approval if not approved
-      if (profile.approval_status !== "approved" && profile.payment_status === "paid" && 
-          !request.nextUrl.pathname.startsWith("/auth/pending-approval")) {
+      if (profile.approval_status !== "approved" && profile.payment_status === "paid") {
         const url = request.nextUrl.clone()
         url.pathname = "/auth/pending-approval"
+        return NextResponse.redirect(url)
+      }
+
+      // Redirect to onboarding if approved but not completed onboarding
+      if (profile.approval_status === "approved" && !profile.onboarding_completed) {
+        const url = request.nextUrl.clone()
+        url.pathname = "/auth/onboarding"
+        return NextResponse.redirect(url)
+      }
+    }
+  }
+
+  // Protect onboarding page - only approved users who haven't completed onboarding can access
+  if (user && request.nextUrl.pathname.startsWith("/auth/onboarding")) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("approval_status, payment_status, role, onboarding_completed")
+      .eq("id", user.id)
+      .single()
+
+    if (profile) {
+      // Redirect admins to admin panel
+      if (profile.role === "admin") {
+        const url = request.nextUrl.clone()
+        url.pathname = "/admin"
+        return NextResponse.redirect(url)
+      }
+
+      // Redirect to payment if not paid
+      if (profile.payment_status === "unpaid") {
+        const url = request.nextUrl.clone()
+        url.pathname = "/auth/payment"
+        return NextResponse.redirect(url)
+      }
+
+      // Redirect to pending approval if not approved
+      if (profile.approval_status !== "approved" && profile.payment_status === "paid") {
+        const url = request.nextUrl.clone()
+        url.pathname = "/auth/pending-approval"
+        return NextResponse.redirect(url)
+      }
+
+      // If already completed onboarding, redirect to dashboard
+      if (profile.onboarding_completed) {
+        const url = request.nextUrl.clone()
+        url.pathname = "/dashboard"
         return NextResponse.redirect(url)
       }
     }

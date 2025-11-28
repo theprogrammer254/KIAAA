@@ -16,37 +16,56 @@ Run the scripts in numerical order:
 4. `004_add_member_approval.sql` - Adds member approval workflow
 5. `005_hotfix_rls_policies.sql` - Fixes RLS policy issues
 6. `006_create_news_trigger.sql` - Creates news article management triggers
+7. `007_add_onboarding_fields.sql` - Adds comprehensive member onboarding fields
 
-## Latest Migration: News Article Management Triggers (006)
+## Latest Migration: Member Onboarding Fields (007)
 
 ### What it does:
 
-1. **Auto-updates `updated_at` timestamp:**
-   - Automatically sets `updated_at` to current timestamp whenever news articles are created or modified
-   - Ensures accurate tracking of when articles were last edited
+1. **Adds onboarding status tracking:**
+   - `onboarding_completed` - Boolean flag to track if user completed onboarding
+   - `onboarding_completed_at` - Timestamp of when onboarding was completed
 
-2. **Validates slug uniqueness:**
-   - Prevents duplicate slugs across all news articles
-   - Throws an error if an admin tries to create/update an article with an existing slug
-   - Maintains clean, SEO-friendly URLs
+2. **Personal Information fields:**
+   - Date of birth, gender, nationality, national ID
+   - Location, county, full address
 
-3. **Handles article deletion:**
-   - Provides a framework for cleanup operations when articles are deleted
-   - Can be extended to automatically remove associated files from storage
-   - Logs deletion events for audit purposes
+3. **Education Information fields:**
+   - Education level, institution name, course of study
+   - Graduation year, student ID, currently studying status
+
+4. **Employment Information fields:**
+   - Employment status, current position, company
+   - Industry, years of experience, monthly income range
+
+5. **Professional Information fields:**
+   - Skills array, interests array
+   - LinkedIn URL, website URL, resume URL, career goals
+
+6. **Emergency Contact fields:**
+   - Emergency contact name, phone, relationship, email
+
+7. **Preferences and Consent:**
+   - Newsletter, opportunity alerts, event notification preferences
+   - Profile visibility setting
+   - Terms and privacy policy agreement tracking
 
 ### How to run:
 
 #### Option 1: Supabase Dashboard (Recommended)
 1. Go to your Supabase project dashboard
 2. Navigate to SQL Editor
-3. Copy and paste the contents of `006_create_news_trigger.sql`
+3. Copy and paste the contents of `007_add_onboarding_fields.sql`
 4. Click "Run"
 
 #### Option 2: Supabase CLI
 ```bash
 supabase db push
 ```
+
+---
+
+## Previous Migration: News Article Management Triggers (006)
 
 ## Previous Migration: Member Approval Workflow with Payment (004)
 
