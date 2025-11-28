@@ -18,14 +18,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).single()
 
   if (profile?.role !== "admin") {
-    redirect("/")
+    redirect("/dashboard")
   }
 
   return (
-    <div className="flex h-screen bg-slate-50 overflow-hidden">
+    <div className="flex min-h-screen bg-slate-100 dark:bg-slate-950">
       <AdminSidebar />
-      <main className="flex-1 overflow-y-auto lg:ml-72">
-        <div className="p-4 lg:p-8">
+      <main className="flex-1 lg:ml-72">
+        <div className="p-4 lg:p-8 pt-20 lg:pt-8">
           {children}
         </div>
       </main>

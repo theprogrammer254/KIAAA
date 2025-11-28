@@ -214,7 +214,7 @@ export default function PaymentPage() {
               </Button>
 
               <p className="text-center text-sm text-muted-foreground">
-                Having issues? Contact us at <span className="font-semibold text-primary">support@kiaaa.org</span>
+                Having issues? Contact us at <span className="font-semibold text-primary">support@kiaa.org</span>
               </p>
             </CardContent>
           </Card>

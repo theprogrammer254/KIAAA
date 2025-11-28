@@ -1,27 +1,43 @@
 "use client"
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { 
+  Settings,
+  Shield,
+  Bell,
+  Mail,
+  Database,
+  Globe,
+  Save,
+  RefreshCw,
+  CheckCircle2,
+  Users,
+  Key,
+  AlertTriangle
+} from "lucide-react"
 
 export default function AdminSettingsPage() {
-  const [settings, setSettings] = useState({
-    siteName: "KIAAA",
-    siteDescription: "Kenya Internship and Attachment Association",
-    contactEmail: "info@kiaaa.org",
-    supportEmail: "support@kiaaa.org",
-    maxApplications: "5",
-    emailNotifications: true,
-    maintenanceMode: false,
-    allowRegistration: true,
-  })
-
+  const [activeTab, setActiveTab] = useState("general")
+  const [isSaving, setIsSaving] = useState(false)
   const [saved, setSaved] = useState(false)
 
-  const handleSave = () => {
-    // Here you would save to database
+  const tabs = [
+    { id: "general", label: "General", icon: Settings },
+    { id: "security", label: "Security", icon: Shield },
+    { id: "notifications", label: "Notifications", icon: Bell },
+    { id: "email", label: "Email", icon: Mail },
+    { id: "database", label: "Database", icon: Database },
+  ]
+
+  const handleSave = async () => {
+    setIsSaving(true)
+    // Simulate save
+    await new Promise(resolve => setTimeout(resolve, 1000))
+    setIsSaving(false)
     setSaved(true)
     setTimeout(() => setSaved(false), 3000)
   }
@@ -29,210 +45,324 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div>
-        <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-          System Settings
-        </h1>
-        <p className="text-muted-foreground mt-2">
-          Configure platform settings and preferences
-        </p>
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Settings</h1>
+          <p className="text-slate-500 mt-1">Configure system settings and preferences</p>
+        </div>
+        <Button onClick={handleSave} disabled={isSaving} className="gap-2 bg-emerald-600 hover:bg-emerald-700">
+          {isSaving ? (
+            <>
+              <RefreshCw className="w-4 h-4 animate-spin" />
+              Saving...
+            </>
+          ) : saved ? (
+            <>
+              <CheckCircle2 className="w-4 h-4" />
+              Saved!
+            </>
+          ) : (
+            <>
+              <Save className="w-4 h-4" />
+              Save Changes
+            </>
+          )}
+        </Button>
       </div>
 
-      {/* General Settings */}
-      <Card className="border-2">
-        <CardHeader>
-          <CardTitle className="text-2xl flex items-center gap-2">
-            <span>⚙️</span> General Settings
-          </CardTitle>
-          <CardDescription>Basic platform configuration</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="space-y-2">
-            <Label htmlFor="siteName">Site Name</Label>
-            <Input
-              id="siteName"
-              value={settings.siteName}
-              onChange={(e) => setSettings({ ...settings, siteName: e.target.value })}
-            />
+      <div className="grid lg:grid-cols-4 gap-8">
+        {/* Tabs Sidebar */}
+        <div className="lg:col-span-1">
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+            {tabs.map((tab) => {
+              const Icon = tab.icon
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-colors ${
+                    activeTab === tab.id
+                      ? "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 border-l-4 border-emerald-500"
+                      : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 border-l-4 border-transparent"
+                  }`}
+                >
+                  <Icon className="w-5 h-5" />
+                  {tab.label}
+                </button>
+              )
+            })}
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="siteDescription">Site Description</Label>
-            <Input
-              id="siteDescription"
-              value={settings.siteDescription}
-              onChange={(e) => setSettings({ ...settings, siteDescription: e.target.value })}
-            />
-          </div>
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="contactEmail">Contact Email</Label>
-              <Input
-                id="contactEmail"
-                type="email"
-                value={settings.contactEmail}
-                onChange={(e) => setSettings({ ...settings, contactEmail: e.target.value })}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="supportEmail">Support Email</Label>
-              <Input
-                id="supportEmail"
-                type="email"
-                value={settings.supportEmail}
-                onChange={(e) => setSettings({ ...settings, supportEmail: e.target.value })}
-              />
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+        </div>
 
-      {/* Application Settings */}
-      <Card className="border-2">
-        <CardHeader>
-          <CardTitle className="text-2xl flex items-center gap-2">
-            <span>📝</span> Application Settings
-          </CardTitle>
-          <CardDescription>Control application behavior</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="space-y-2">
-            <Label htmlFor="maxApplications">Max Applications Per User</Label>
-            <Input
-              id="maxApplications"
-              type="number"
-              value={settings.maxApplications}
-              onChange={(e) => setSettings({ ...settings, maxApplications: e.target.value })}
-            />
-            <p className="text-xs text-muted-foreground">
-              Maximum number of active applications a user can have
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+        {/* Content Area */}
+        <div className="lg:col-span-3">
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6">
+            {activeTab === "general" && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-4">General Settings</h2>
+                  <div className="space-y-4">
+                    <div>
+                      <Label htmlFor="siteName">Site Name</Label>
+                      <Input id="siteName" defaultValue="KIAAA" placeholder="Site name" />
+                    </div>
+                    <div>
+                      <Label htmlFor="siteDescription">Site Description</Label>
+                      <textarea
+                        id="siteDescription"
+                        defaultValue="Kenya Institute of Applied Accountancy Alumni Association"
+                        className="w-full px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 resize-none"
+                        rows={3}
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="contactEmail">Contact Email</Label>
+                      <Input id="contactEmail" type="email" defaultValue="info@kiaaa.co.ke" />
+                    </div>
+                    <div>
+                      <Label htmlFor="timezone">Timezone</Label>
+                      <select className="w-full px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                        <option value="Africa/Nairobi">Africa/Nairobi (EAT)</option>
+                        <option value="UTC">UTC</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
 
-      {/* Notification Settings */}
-      <Card className="border-2">
-        <CardHeader>
-          <CardTitle className="text-2xl flex items-center gap-2">
-            <span>📧</span> Notification Settings
-          </CardTitle>
-          <CardDescription>Email and notification preferences</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
-            <div>
-              <p className="font-semibold">Email Notifications</p>
-              <p className="text-sm text-muted-foreground">
-                Send email notifications for important events
-              </p>
-            </div>
-            <label className="relative inline-flex items-center cursor-pointer">
-              <input
-                type="checkbox"
-                checked={settings.emailNotifications}
-                onChange={(e) =>
-                  setSettings({ ...settings, emailNotifications: e.target.checked })
-                }
-                className="sr-only peer"
-              />
-              <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-            </label>
-          </div>
-        </CardContent>
-      </Card>
+                <div className="pt-6 border-t border-slate-200 dark:border-slate-700">
+                  <h3 className="font-semibold text-slate-900 dark:text-white mb-4">Membership Settings</h3>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                      <div>
+                        <p className="font-medium text-slate-900 dark:text-white">Require Payment</p>
+                        <p className="text-sm text-slate-500">Members must pay before approval</p>
+                      </div>
+                      <input type="checkbox" defaultChecked className="w-5 h-5 rounded" />
+                    </div>
+                    <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                      <div>
+                        <p className="font-medium text-slate-900 dark:text-white">Auto-approve paid members</p>
+                        <p className="text-sm text-slate-500">Automatically approve after payment</p>
+                      </div>
+                      <input type="checkbox" className="w-5 h-5 rounded" />
+                    </div>
+                    <div>
+                      <Label htmlFor="membershipFee">Annual Membership Fee (KES)</Label>
+                      <Input id="membershipFee" type="number" defaultValue="5000" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
 
-      {/* System Status */}
-      <Card className="border-2">
-        <CardHeader>
-          <CardTitle className="text-2xl flex items-center gap-2">
-            <span>🔧</span> System Status
-          </CardTitle>
-          <CardDescription>Platform status and maintenance</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
-            <div>
-              <p className="font-semibold">Maintenance Mode</p>
-              <p className="text-sm text-muted-foreground">
-                Disable public access for maintenance
-              </p>
-            </div>
-            <label className="relative inline-flex items-center cursor-pointer">
-              <input
-                type="checkbox"
-                checked={settings.maintenanceMode}
-                onChange={(e) =>
-                  setSettings({ ...settings, maintenanceMode: e.target.checked })
-                }
-                className="sr-only peer"
-              />
-              <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
-            </label>
-          </div>
-          <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
-            <div>
-              <p className="font-semibold">Allow Registration</p>
-              <p className="text-sm text-muted-foreground">
-                Enable new user registration
-              </p>
-            </div>
-            <label className="relative inline-flex items-center cursor-pointer">
-              <input
-                type="checkbox"
-                checked={settings.allowRegistration}
-                onChange={(e) =>
-                  setSettings({ ...settings, allowRegistration: e.target.checked })
-                }
-                className="sr-only peer"
-              />
-              <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-            </label>
-          </div>
-        </CardContent>
-      </Card>
+            {activeTab === "security" && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-4">Security Settings</h2>
+                  
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                      <div>
+                        <p className="font-medium text-slate-900 dark:text-white">Two-Factor Authentication</p>
+                        <p className="text-sm text-slate-500">Require 2FA for admin accounts</p>
+                      </div>
+                      <input type="checkbox" className="w-5 h-5 rounded" />
+                    </div>
+                    
+                    <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                      <div>
+                        <p className="font-medium text-slate-900 dark:text-white">Session Timeout</p>
+                        <p className="text-sm text-slate-500">Auto logout after inactivity</p>
+                      </div>
+                      <select className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                        <option value="30">30 minutes</option>
+                        <option value="60">1 hour</option>
+                        <option value="120">2 hours</option>
+                        <option value="480">8 hours</option>
+                      </select>
+                    </div>
 
-      {/* Database Management */}
-      <Card className="border-2 border-red-200 bg-red-50/50">
-        <CardHeader>
-          <CardTitle className="text-2xl flex items-center gap-2 text-red-700">
-            <span>⚠️</span> Danger Zone
-          </CardTitle>
-          <CardDescription>Irreversible and destructive actions</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex items-center justify-between p-4 bg-white rounded-lg border border-red-200">
-            <div>
-              <p className="font-semibold text-red-700">Clear All Applications</p>
-              <p className="text-sm text-muted-foreground">
-                Delete all application records from the database
-              </p>
-            </div>
-            <Button variant="destructive" onClick={() => alert("This feature requires confirmation")}>
-              Clear Applications
-            </Button>
-          </div>
-          <div className="flex items-center justify-between p-4 bg-white rounded-lg border border-red-200">
-            <div>
-              <p className="font-semibold text-red-700">Reset Database</p>
-              <p className="text-sm text-muted-foreground">
-                Reset entire database to default state
-              </p>
-            </div>
-            <Button variant="destructive" onClick={() => alert("This feature requires confirmation")}>
-              Reset Database
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+                    <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                      <div>
+                        <p className="font-medium text-slate-900 dark:text-white">Password Requirements</p>
+                        <p className="text-sm text-slate-500">Minimum password strength</p>
+                      </div>
+                      <select className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                        <option value="low">Low (6+ chars)</option>
+                        <option value="medium">Medium (8+ chars)</option>
+                        <option value="high">High (12+ chars, mixed)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
 
-      {/* Save Button */}
-      <div className="flex items-center gap-4">
-        <Button size="lg" onClick={handleSave} className="px-8">
-          💾 Save All Changes
-        </Button>
-        {saved && (
-          <p className="text-green-600 font-medium animate-fadeIn">✓ Settings saved successfully!</p>
-        )}
+                <div className="pt-6 border-t border-slate-200 dark:border-slate-700">
+                  <h3 className="font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                    <Key className="w-5 h-5" />
+                    API Keys
+                  </h3>
+                  <div className="p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/30 rounded-lg">
+                    <div className="flex items-start gap-3">
+                      <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-medium text-amber-800 dark:text-amber-200">Sensitive Information</p>
+                        <p className="text-sm text-amber-700 dark:text-amber-300">API keys are managed in environment variables for security</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeTab === "notifications" && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-4">Notification Settings</h2>
+                  
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                      <div>
+                        <p className="font-medium text-slate-900 dark:text-white">New Member Registration</p>
+                        <p className="text-sm text-slate-500">Notify when new members register</p>
+                      </div>
+                      <input type="checkbox" defaultChecked className="w-5 h-5 rounded" />
+                    </div>
+                    
+                    <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                      <div>
+                        <p className="font-medium text-slate-900 dark:text-white">Payment Received</p>
+                        <p className="text-sm text-slate-500">Notify on successful payments</p>
+                      </div>
+                      <input type="checkbox" defaultChecked className="w-5 h-5 rounded" />
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                      <div>
+                        <p className="font-medium text-slate-900 dark:text-white">New Job Applications</p>
+                        <p className="text-sm text-slate-500">Notify when users apply to opportunities</p>
+                      </div>
+                      <input type="checkbox" defaultChecked className="w-5 h-5 rounded" />
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                      <div>
+                        <p className="font-medium text-slate-900 dark:text-white">Event Registration</p>
+                        <p className="text-sm text-slate-500">Notify when users register for events</p>
+                      </div>
+                      <input type="checkbox" className="w-5 h-5 rounded" />
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                      <div>
+                        <p className="font-medium text-slate-900 dark:text-white">Weekly Summary</p>
+                        <p className="text-sm text-slate-500">Send weekly activity report</p>
+                      </div>
+                      <input type="checkbox" defaultChecked className="w-5 h-5 rounded" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeTab === "email" && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-4">Email Configuration</h2>
+                  
+                  <div className="space-y-4">
+                    <div>
+                      <Label htmlFor="smtpHost">SMTP Host</Label>
+                      <Input id="smtpHost" placeholder="smtp.example.com" />
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <Label htmlFor="smtpPort">SMTP Port</Label>
+                        <Input id="smtpPort" type="number" defaultValue="587" />
+                      </div>
+                      <div>
+                        <Label htmlFor="smtpSecurity">Security</Label>
+                        <select className="w-full px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                          <option value="tls">TLS</option>
+                          <option value="ssl">SSL</option>
+                          <option value="none">None</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div>
+                      <Label htmlFor="smtpUser">SMTP Username</Label>
+                      <Input id="smtpUser" placeholder="user@example.com" />
+                    </div>
+                    <div>
+                      <Label htmlFor="smtpPass">SMTP Password</Label>
+                      <Input id="smtpPass" type="password" placeholder="••••••••" />
+                    </div>
+                    <div>
+                      <Label htmlFor="fromEmail">From Email</Label>
+                      <Input id="fromEmail" type="email" defaultValue="noreply@kiaaa.co.ke" />
+                    </div>
+                    <div>
+                      <Label htmlFor="fromName">From Name</Label>
+                      <Input id="fromName" defaultValue="KIAAA" />
+                    </div>
+
+                    <Button variant="outline" className="w-full">
+                      <Mail className="w-4 h-4 mr-2" />
+                      Send Test Email
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeTab === "database" && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-4">Database & Storage</h2>
+                  
+                  <div className="grid grid-cols-2 gap-4 mb-6">
+                    <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                      <p className="text-2xl font-bold text-slate-900 dark:text-white">Supabase</p>
+                      <p className="text-sm text-slate-500">Database Provider</p>
+                    </div>
+                    <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                      <p className="text-2xl font-bold text-green-700 dark:text-green-300">Connected</p>
+                      <p className="text-sm text-green-600 dark:text-green-400">Status</p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                      <div>
+                        <p className="font-medium text-slate-900 dark:text-white">Auto Backup</p>
+                        <p className="text-sm text-slate-500">Automatic daily backups</p>
+                      </div>
+                      <span className="px-3 py-1 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300 rounded-full text-sm">
+                        Enabled
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                      <div>
+                        <p className="font-medium text-slate-900 dark:text-white">Storage Usage</p>
+                        <p className="text-sm text-slate-500">Files and media storage</p>
+                      </div>
+                      <span className="text-slate-700 dark:text-slate-300">
+                        --
+                      </span>
+                    </div>
+
+                    <div className="pt-4">
+                      <Button variant="outline" className="w-full">
+                        <Database className="w-4 h-4 mr-2" />
+                        Export All Data
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   )

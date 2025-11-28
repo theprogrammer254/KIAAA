@@ -2,7 +2,6 @@
 
 import { createClient } from "@/lib/supabase/client"
 import { Navbar } from "@/components/navbar"
-import Hero from "@/components/hero"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Footer } from "@/components/footer"
@@ -66,139 +65,189 @@ export default function EventsPage() {
     setFilteredEvents(filtered)
   }, [searchTerm, filterType, events])
 
-  const eventTypeConfig: { [key: string]: { icon: string; color: string } } = {
-    mentorship: { icon: "🎯", color: "from-blue-500 to-cyan-500" },
-    networking: { icon: "🤝", color: "from-purple-500 to-pink-500" },
-    workshop: { icon: "💡", color: "from-orange-500 to-red-500" },
-    webinar: { icon: "🖥️", color: "from-green-500 to-emerald-500" },
+  const eventTypeConfig: { [key: string]: { icon: string; color: string; bgLight: string } } = {
+    mentorship: { icon: "🎯", color: "from-emerald-500 to-cyan-500", bgLight: "bg-emerald-50 dark:bg-emerald-500/10" },
+    networking: { icon: "🤝", color: "from-violet-500 to-purple-500", bgLight: "bg-violet-50 dark:bg-violet-500/10" },
+    workshop: { icon: "💡", color: "from-amber-500 to-orange-500", bgLight: "bg-amber-50 dark:bg-amber-500/10" },
+    webinar: { icon: "🖥️", color: "from-cyan-500 to-blue-500", bgLight: "bg-cyan-50 dark:bg-cyan-500/10" },
   }
 
   return (
     <>
       <Navbar />
       <main>
-        <Hero
-          title="Events & Mentorship"
-          subtitle="Connect with mentors and join networking events"
-          bgClass="bg-gradient-to-r from-indigo-800 to-indigo-900"
-        />
+        {/* Hero Section */}
+        <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-violet-950 to-slate-900 py-20 sm:py-28">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(139,92,246,0.3),rgba(255,255,255,0))]" />
+          <div className="absolute top-20 right-10 w-72 h-72 bg-violet-500/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-10 left-10 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl" />
+          
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div className="inline-flex items-center gap-2 bg-violet-500/10 backdrop-blur-sm px-4 py-2 rounded-full text-sm border border-violet-500/20 mb-6">
+              <span className="text-2xl">🗓️</span>
+              <span className="text-violet-300 font-medium">{events.length} upcoming events</span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 tracking-tight">
+              Events & <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">Mentorship</span>
+            </h1>
+            <p className="text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
+              Connect with industry mentors and join transformative networking events
+            </p>
+          </div>
+        </section>
 
         {/* Search and Filter */}
-        <section className="bg-muted/30 border-b border-border py-12">
+        <section className="bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 py-8 sticky top-16 z-40 backdrop-blur-lg bg-white/80 dark:bg-slate-950/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid md:grid-cols-3 gap-4">
-              <div className="md:col-span-2 relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-xl">🔍</span>
+            <div className="flex flex-col md:flex-row gap-4">
+              <div className="flex-1 relative">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">🔍</span>
                 <Input
                   placeholder="Search events by title or location..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-12 h-12 text-base shadow-sm"
+                  className="pl-12 h-14 text-base bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500"
                 />
               </div>
-              <select
-                value={filterType}
-                onChange={(e) => setFilterType(e.target.value)}
-                className="px-4 py-3 h-12 border border-border rounded-lg bg-background shadow-sm font-medium hover:border-primary transition-colors cursor-pointer"
-              >
-                <option value="all">All Types</option>
-                <option value="mentorship">🎯 Mentorship</option>
-                <option value="networking">🤝 Networking</option>
-                <option value="workshop">💡 Workshop</option>
-                <option value="webinar">🖥️ Webinar</option>
-              </select>
+              <div className="flex gap-2 flex-wrap">
+                {[
+                  { value: "all", label: "All", icon: "📋" },
+                  { value: "mentorship", label: "Mentorship", icon: "🎯" },
+                  { value: "networking", label: "Networking", icon: "🤝" },
+                  { value: "workshop", label: "Workshop", icon: "💡" },
+                  { value: "webinar", label: "Webinar", icon: "🖥️" },
+                ].map((type) => (
+                  <button
+                    key={type.value}
+                    onClick={() => setFilterType(type.value)}
+                    className={`px-4 py-3 rounded-xl font-medium text-sm transition-all duration-200 flex items-center gap-2 ${
+                      filterType === type.value
+                        ? "bg-violet-500 text-white shadow-lg shadow-violet-500/25"
+                        : "bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800"
+                    }`}
+                  >
+                    <span>{type.icon}</span>
+                    <span className="hidden sm:inline">{type.label}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
         {/* Events List */}
-        <section className="py-16 md:py-24 bg-background">
+        <section className="py-12 md:py-20 bg-slate-50 dark:bg-slate-900">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {isLoading ? (
               <div className="text-center py-20">
-                <div className="inline-block w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
-                <p className="text-muted-foreground text-lg">Loading events...</p>
+                <div className="inline-block w-16 h-16 border-4 border-violet-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                <p className="text-slate-600 dark:text-slate-400 text-lg">Loading events...</p>
               </div>
             ) : filteredEvents.length === 0 ? (
-              <Card className="text-center py-20">
-                <CardContent>
-                  <span className="text-6xl mb-4 block">📅</span>
-                  <p className="text-muted-foreground text-lg mb-4">No events found matching your criteria</p>
-                  <Button
-                    onClick={() => {
-                      setSearchTerm("")
-                      setFilterType("all")
-                    }}
-                    variant="outline"
-                    size="lg"
-                  >
-                    Clear Filters
-                  </Button>
-                </CardContent>
-              </Card>
+              <div className="text-center py-20">
+                <div className="w-24 h-24 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <span className="text-5xl">🗓️</span>
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">No events found</h3>
+                <p className="text-slate-600 dark:text-slate-400 mb-6">Try adjusting your search or filters</p>
+                <Button
+                  onClick={() => {
+                    setSearchTerm("")
+                    setFilterType("all")
+                  }}
+                  variant="outline"
+                  className="border-violet-500 text-violet-600 hover:bg-violet-50"
+                >
+                  Clear Filters
+                </Button>
+              </div>
             ) : (
               <div className="grid md:grid-cols-2 gap-8">
                 {filteredEvents.map((event) => {
-                  const config = eventTypeConfig[event.event_type] || { icon: "📅", color: "from-gray-500 to-gray-700" }
+                  const config = eventTypeConfig[event.event_type] || { icon: "📅", color: "from-slate-500 to-slate-700", bgLight: "bg-slate-50" }
+                  const startDate = new Date(event.start_date)
+                  const isToday = startDate.toDateString() === new Date().toDateString()
+                  const isThisWeek = startDate <= new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
+                  
                   return (
-                    <Link key={event.id} href={`/events/${event.id}`} className="group">
-                      <Card className="overflow-hidden hover:shadow-2xl transition-all hover:-translate-y-2 h-full flex flex-col">
-                        <div className={`bg-gradient-to-r ${config.color} text-white p-8 relative overflow-hidden`}>
-                          <div className="absolute inset-0 bg-grid-white/[0.05] bg-[size:30px_30px]" />
-                          <div className="relative flex justify-between items-start">
-                            <div className="flex-1">
-                              <div className="flex items-center gap-3 mb-3">
-                                <span className="text-4xl">{config.icon}</span>
-                                <span className="px-4 py-1.5 bg-white/90 backdrop-blur-sm text-primary text-xs rounded-full font-bold uppercase shadow-lg">
-                                  {event.event_type}
+                    <Link key={event.id} href={`/events/${event.id}`} className="group block">
+                      <Card className="overflow-hidden hover:shadow-2xl hover:shadow-slate-200/50 dark:hover:shadow-slate-900/50 transition-all duration-500 hover:-translate-y-2 border-0 bg-white dark:bg-slate-800 h-full flex flex-col">
+                        {/* Header with gradient */}
+                        <div className={`bg-gradient-to-br ${config.color} text-white p-8 relative overflow-hidden`}>
+                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.2),transparent_60%)]" />
+                          <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl transform translate-x-8 -translate-y-8" />
+                          
+                          <div className="relative">
+                            <div className="flex items-center gap-3 mb-4">
+                              <span className="text-4xl">{config.icon}</span>
+                              <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs rounded-full font-bold uppercase">
+                                {event.event_type}
+                              </span>
+                              {isToday && (
+                                <span className="px-3 py-1.5 bg-amber-400 text-amber-900 text-xs rounded-full font-bold uppercase animate-pulse">
+                                  Today!
                                 </span>
-                              </div>
-                              <h3 className="text-2xl font-bold mb-2 group-hover:scale-105 transition-transform">
-                                {event.title}
-                              </h3>
-                              <p className="text-white/90 text-sm flex items-center gap-2">
-                                <span>📍</span>
-                                {event.location}
-                              </p>
+                              )}
+                              {!isToday && isThisWeek && (
+                                <span className="px-3 py-1.5 bg-emerald-400 text-emerald-900 text-xs rounded-full font-bold uppercase">
+                                  This Week
+                                </span>
+                              )}
                             </div>
+                            <h3 className="text-2xl font-bold mb-3 group-hover:translate-x-1 transition-transform">
+                              {event.title}
+                            </h3>
+                            <p className="text-white/90 flex items-center gap-2">
+                              <span>📍</span>
+                              {event.location}
+                            </p>
                           </div>
                         </div>
 
-                        <CardContent className="flex-1 flex flex-col pt-6">
-                          <p className="text-muted-foreground mb-6 line-clamp-2 leading-relaxed">
+                        {/* Content */}
+                        <CardContent className="flex-1 flex flex-col p-6">
+                          <p className="text-slate-600 dark:text-slate-400 mb-6 line-clamp-2 leading-relaxed">
                             {event.description}
                           </p>
 
-                          <div className="space-y-4 mb-6">
-                            <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
-                              <span className="text-2xl">📅</span>
+                          <div className="space-y-3 mb-6">
+                            <div className={`flex items-center gap-3 p-4 ${config.bgLight} rounded-xl`}>
+                              <div className="w-12 h-12 bg-white dark:bg-slate-700 rounded-lg flex items-center justify-center shadow-sm">
+                                <span className="text-2xl">📅</span>
+                              </div>
                               <div>
-                                <p className="text-xs text-muted-foreground font-medium">Date & Time</p>
-                                <p className="font-semibold">
-                                  {new Date(event.start_date).toLocaleDateString('en-US', {
+                                <p className="text-xs text-slate-500 font-medium">Date & Time</p>
+                                <p className="font-bold text-slate-900 dark:text-white">
+                                  {startDate.toLocaleDateString('en-US', {
+                                    weekday: 'short',
                                     month: 'short',
                                     day: 'numeric',
                                     year: 'numeric'
-                                  })} at{" "}
-                                  {new Date(event.start_date).toLocaleTimeString([], {
+                                  })}
+                                </p>
+                                <p className="text-sm text-slate-600 dark:text-slate-400">
+                                  {startDate.toLocaleTimeString([], {
                                     hour: "2-digit",
                                     minute: "2-digit",
                                   })}
                                 </p>
                               </div>
                             </div>
-                            <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
-                              <span className="text-2xl">👥</span>
+                            
+                            <div className="flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-700/50 rounded-xl">
+                              <div className="w-12 h-12 bg-white dark:bg-slate-700 rounded-lg flex items-center justify-center shadow-sm">
+                                <span className="text-2xl">👥</span>
+                              </div>
                               <div>
-                                <p className="text-xs text-muted-foreground font-medium">Capacity</p>
-                                <p className="font-semibold">
-                                  {event.max_attendees ? `Up to ${event.max_attendees} attendees` : "Unlimited seats"}
+                                <p className="text-xs text-slate-500 font-medium">Capacity</p>
+                                <p className="font-bold text-slate-900 dark:text-white">
+                                  {event.max_attendees ? `${event.max_attendees} spots available` : "Unlimited seats"}
                                 </p>
                               </div>
                             </div>
                           </div>
 
-                          <Button className="w-full mt-auto group-hover:bg-primary/90 transition-colors" size="lg">
+                          <Button className="w-full mt-auto bg-gradient-to-r from-violet-500 to-purple-600 hover:from-violet-600 hover:to-purple-700 text-white shadow-lg shadow-violet-500/25">
                             Register Now →
                           </Button>
                         </CardContent>

@@ -1,80 +1,61 @@
 import { Navbar } from "@/components/navbar"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Footer } from "@/components/footer"
-import Link from "next/link"
 
 export default function CareerGuidePage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gray-50">
+      <main className="min-h-screen bg-slate-50 dark:bg-slate-900">
         {/* Hero Section */}
-        <section className="bg-white py-16 sm:py-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                Career Guide
-              </h1>
-              <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
-                Your comprehensive guide to launching and advancing your career in Kenya. From internships to full-time roles.
-              </p>
+        <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-violet-950 to-slate-900 py-20 sm:py-28">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(139,92,246,0.3),rgba(255,255,255,0))]" />
+          <div className="absolute top-20 right-10 w-72 h-72 bg-violet-500/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-10 left-10 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl" />
+          
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div className="inline-flex items-center gap-2 bg-violet-500/10 backdrop-blur-sm px-4 py-2 rounded-full text-sm border border-violet-500/20 mb-6">
+              <span className="text-2xl">🎯</span>
+              <span className="text-violet-300 font-medium">Your path to success</span>
             </div>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 tracking-tight">
+              Career <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">Guide</span>
+            </h1>
+            <p className="text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
+              Your comprehensive guide to launching and advancing your career in Kenya. From internships to full-time roles.
+            </p>
           </div>
         </section>
 
         {/* Career Stages */}
-        <section className="py-12 sm:py-16">
+        <section className="py-16 sm:py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-12">
-              Career Journey Stages
-            </h2>
+            <div className="text-center mb-16">
+              <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">Career Journey Stages</h2>
+              <p className="text-slate-600 dark:text-slate-400">Navigate your professional development step by step</p>
+            </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
-                {
-                  stage: "01",
-                  title: "Getting Started",
-                  description: "Build your foundation with education and basic skills",
-                  icon: "🎓",
-                  items: ["Choose your field", "Build basic skills", "Create portfolio"]
-                },
-                {
-                  stage: "02",
-                  title: "Internship Phase",
-                  description: "Gain practical experience through internships",
-                  icon: "💼",
-                  items: ["Find opportunities", "Apply strategically", "Learn from mentors"]
-                },
-                {
-                  stage: "03",
-                  title: "Professional Growth",
-                  description: "Develop expertise and expand your network",
-                  icon: "📈",
-                  items: ["Continuous learning", "Network building", "Skill development"]
-                },
-                {
-                  stage: "04",
-                  title: "Career Advancement",
-                  description: "Move into senior roles and leadership positions",
-                  icon: "🏆",
-                  items: ["Leadership skills", "Industry expertise", "Career planning"]
-                }
+                { stage: "01", title: "Getting Started", description: "Build your foundation with education and basic skills", icon: "🎓", color: "from-emerald-500 to-cyan-500", items: ["Choose your field", "Build basic skills", "Create portfolio"] },
+                { stage: "02", title: "Internship Phase", description: "Gain practical experience through internships", icon: "💼", color: "from-violet-500 to-purple-500", items: ["Find opportunities", "Apply strategically", "Learn from mentors"] },
+                { stage: "03", title: "Professional Growth", description: "Develop expertise and expand your network", icon: "📈", color: "from-amber-500 to-orange-500", items: ["Continuous learning", "Network building", "Skill development"] },
+                { stage: "04", title: "Career Advancement", description: "Move into senior roles and leadership positions", icon: "🏆", color: "from-emerald-500 to-teal-500", items: ["Leadership skills", "Industry expertise", "Career planning"] }
               ].map((stage, index) => (
-                <Card key={index} className="hover:shadow-lg transition-all duration-300">
-                  <CardHeader className="text-center">
-                    <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                <Card key={index} className="group hover:shadow-2xl hover:shadow-slate-200/50 dark:hover:shadow-slate-900/50 transition-all duration-500 hover:-translate-y-2 border-0 bg-white dark:bg-slate-800 text-center overflow-hidden">
+                  <CardHeader>
+                    <div className={`w-20 h-20 bg-gradient-to-br ${stage.color} rounded-2xl flex items-center justify-center text-4xl mx-auto mb-4 shadow-lg group-hover:scale-110 transition-transform`}>
                       {stage.icon}
                     </div>
-                    <div className="text-blue-600 font-bold text-sm mb-2">STAGE {stage.stage}</div>
-                    <CardTitle className="text-lg sm:text-xl">{stage.title}</CardTitle>
-                    <CardDescription>{stage.description}</CardDescription>
+                    <div className="text-emerald-600 dark:text-emerald-400 font-bold text-sm mb-2">STAGE {stage.stage}</div>
+                    <CardTitle className="text-xl text-slate-900 dark:text-white">{stage.title}</CardTitle>
+                    <CardDescription className="text-slate-600 dark:text-slate-400">{stage.description}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <ul className="space-y-2 text-sm text-gray-600">
+                    <ul className="space-y-2 text-left">
                       {stage.items.map((item, itemIndex) => (
-                        <li key={itemIndex} className="flex items-center gap-2">
-                          <span className="text-blue-500">•</span>
+                        <li key={itemIndex} className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+                          <span className="w-5 h-5 bg-emerald-100 dark:bg-emerald-500/20 rounded-full flex items-center justify-center text-emerald-600 dark:text-emerald-400 text-xs">✓</span>
                           {item}
                         </li>
                       ))}
@@ -87,80 +68,39 @@ export default function CareerGuidePage() {
         </section>
 
         {/* Popular Industries */}
-        <section className="py-12 sm:py-16 bg-white">
+        <section className="py-16 sm:py-24 bg-white dark:bg-slate-800">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-12">
-              Popular Industries in Kenya
-            </h2>
+            <div className="text-center mb-16">
+              <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">Popular Industries in Kenya</h2>
+              <p className="text-slate-600 dark:text-slate-400">Explore growing sectors with high demand for talent</p>
+            </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[
-                {
-                  industry: "Technology",
-                  description: "Software development, IT, cybersecurity, and digital innovation",
-                  growth: "High Growth",
-                  opportunities: ["Software Developer", "Data Analyst", "UX Designer"],
-                  color: "from-blue-500 to-cyan-500"
-                },
-                {
-                  industry: "Finance & Banking",
-                  description: "Banking, fintech, investment, and financial services",
-                  growth: "Stable Growth",
-                  opportunities: ["Financial Analyst", "Bank Officer", "Investment Advisor"],
-                  color: "from-green-500 to-emerald-500"
-                },
-                {
-                  industry: "Healthcare",
-                  description: "Medical, pharmaceutical, and healthcare administration",
-                  growth: "Growing",
-                  opportunities: ["Medical Officer", "Pharmacist", "Healthcare Admin"],
-                  color: "from-red-500 to-pink-500"
-                },
-                {
-                  industry: "Marketing & Communications",
-                  description: "Digital marketing, PR, content creation, and advertising",
-                  growth: "High Growth",
-                  opportunities: ["Digital Marketer", "Content Creator", "PR Specialist"],
-                  color: "from-purple-500 to-indigo-500"
-                },
-                {
-                  industry: "Education",
-                  description: "Teaching, educational administration, and EdTech",
-                  growth: "Stable",
-                  opportunities: ["Teacher", "Education Consultant", "EdTech Developer"],
-                  color: "from-orange-500 to-yellow-500"
-                },
-                {
-                  industry: "Agriculture & Agribusiness",
-                  description: "Farming, food processing, and agricultural technology",
-                  growth: "Growing",
-                  opportunities: ["Agribusiness Manager", "Agritech Specialist", "Supply Chain"],
-                  color: "from-green-600 to-lime-500"
-                }
+                { industry: "Technology", description: "Software development, IT, cybersecurity, and digital innovation", growth: "High Growth", opportunities: ["Software Developer", "Data Analyst", "UX Designer"], color: "from-emerald-500 to-cyan-500" },
+                { industry: "Finance & Banking", description: "Banking, fintech, investment, and financial services", growth: "Stable Growth", opportunities: ["Financial Analyst", "Bank Officer", "Investment Advisor"], color: "from-violet-500 to-purple-500" },
+                { industry: "Healthcare", description: "Medical, pharmaceutical, and healthcare administration", growth: "Growing", opportunities: ["Medical Officer", "Pharmacist", "Healthcare Admin"], color: "from-rose-500 to-pink-500" },
+                { industry: "Marketing & Communications", description: "Digital marketing, PR, content creation, and advertising", growth: "High Growth", opportunities: ["Digital Marketer", "Content Creator", "PR Specialist"], color: "from-amber-500 to-orange-500" },
+                { industry: "Education", description: "Teaching, educational administration, and EdTech", growth: "Stable", opportunities: ["Teacher", "Education Consultant", "EdTech Developer"], color: "from-cyan-500 to-blue-500" },
+                { industry: "Agriculture & Agribusiness", description: "Farming, food processing, and agricultural technology", growth: "Growing", opportunities: ["Agribusiness Manager", "Agritech Specialist", "Supply Chain"], color: "from-emerald-600 to-lime-500" }
               ].map((industry, index) => (
-                <Card key={index} className="hover:shadow-lg transition-all duration-300">
-                  <CardHeader>
-                    <div className={`w-full h-20 bg-gradient-to-r ${industry.color} rounded-lg mb-4 flex items-center justify-center`}>
-                      <CardTitle className="text-white text-lg">{industry.industry}</CardTitle>
+                <Card key={index} className="group hover:shadow-2xl hover:shadow-slate-200/50 dark:hover:shadow-slate-900/50 transition-all duration-500 hover:-translate-y-1 border-0 bg-slate-50 dark:bg-slate-900 overflow-hidden">
+                  <div className={`h-24 bg-gradient-to-r ${industry.color} flex items-center justify-center relative`}>
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.2),transparent_60%)]" />
+                    <h3 className="text-xl font-bold text-white relative">{industry.industry}</h3>
+                  </div>
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-500/20 px-3 py-1 rounded-full">{industry.growth}</span>
                     </div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded">
-                        {industry.growth}
-                      </span>
-                    </div>
-                    <CardDescription className="text-sm">{industry.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
+                    <p className="text-slate-600 dark:text-slate-400 text-sm mb-4">{industry.description}</p>
                     <div className="space-y-2">
-                      <h4 className="font-medium text-sm text-gray-900">Popular Roles:</h4>
-                      <ul className="space-y-1 text-xs text-gray-600">
-                        {industry.opportunities.map((role, roleIndex) => (
-                          <li key={roleIndex} className="flex items-center gap-2">
-                            <span className="text-blue-500">•</span>
-                            {role}
-                          </li>
+                      <p className="text-xs font-semibold text-slate-500 uppercase">Top Roles:</p>
+                      <div className="flex flex-wrap gap-2">
+                        {industry.opportunities.map((opp, oppIndex) => (
+                          <span key={oppIndex} className="text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-1 rounded">{opp}</span>
                         ))}
-                      </ul>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
@@ -169,144 +109,33 @@ export default function CareerGuidePage() {
           </div>
         </section>
 
-        {/* Essential Skills */}
-        <section className="py-12 sm:py-16">
+        {/* Tips Section */}
+        <section className="py-16 sm:py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-12">
-              Essential Skills for Success
-            </h2>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-              {[
-                {
-                  category: "Technical Skills",
-                  skills: ["Programming", "Data Analysis", "Digital Tools", "Industry Software"],
-                  icon: "💻"
-                },
-                {
-                  category: "Soft Skills",
-                  skills: ["Communication", "Problem Solving", "Teamwork", "Adaptability"],
-                  icon: "🤝"
-                },
-                {
-                  category: "Business Skills",
-                  skills: ["Project Management", "Strategic Thinking", "Leadership", "Entrepreneurship"],
-                  icon: "📊"
-                },
-                {
-                  category: "Digital Skills",
-                  skills: ["Social Media", "Content Creation", "Online Marketing", "Digital Literacy"],
-                  icon: "🌐"
-                }
-              ].map((skillCategory, index) => (
-                <Card key={index} className="hover:shadow-lg transition-all duration-300">
-                  <CardHeader className="text-center">
-                    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-2xl mb-4">
-                      {skillCategory.icon}
-                    </div>
-                    <CardTitle className="text-lg">{skillCategory.category}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2 text-sm text-gray-600">
-                      {skillCategory.skills.map((skill, skillIndex) => (
-                        <li key={skillIndex} className="flex items-center gap-2">
-                          <span className="text-blue-500">•</span>
-                          {skill}
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              ))}
+            <div className="text-center mb-16">
+              <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">Essential Career Tips</h2>
+              <p className="text-slate-600 dark:text-slate-400">Expert advice to help you succeed</p>
             </div>
-          </div>
-        </section>
 
-        {/* Career Resources */}
-        <section className="py-12 sm:py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-12">
-              Career Development Resources
-            </h2>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[
-                {
-                  title: "Resume Writing Guide",
-                  description: "Learn how to create a compelling resume that gets noticed",
-                  type: "Guide",
-                  readTime: "10 min read"
-                },
-                {
-                  title: "Interview Preparation",
-                  description: "Master the art of interviewing with our comprehensive guide",
-                  type: "Course",
-                  readTime: "15 min read"
-                },
-                {
-                  title: "Networking Strategies",
-                  description: "Build meaningful professional connections in Kenya",
-                  type: "Guide",
-                  readTime: "8 min read"
-                },
-                {
-                  title: "Salary Negotiation",
-                  description: "Learn to negotiate competitive compensation packages",
-                  type: "Guide",
-                  readTime: "12 min read"
-                },
-                {
-                  title: "Career Transition Tips",
-                  description: "Successfully switch industries or roles",
-                  type: "Guide",
-                  readTime: "9 min read"
-                },
-                {
-                  title: "Mentorship Program",
-                  description: "Connect with experienced professionals in your field",
-                  type: "Program",
-                  readTime: "5 min read"
-                }
-              ].map((resource, index) => (
-                <Card key={index} className="hover:shadow-lg transition-all duration-300 cursor-pointer">
-                  <CardHeader>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-medium text-blue-600 bg-blue-50 px-2 py-1 rounded">
-                        {resource.type}
-                      </span>
-                      <span className="text-xs text-gray-500">{resource.readTime}</span>
-                    </div>
-                    <CardTitle className="text-lg">{resource.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <CardDescription className="text-sm">{resource.description}</CardDescription>
-                  </CardContent>
-                </Card>
+                { tip: "Build Your Network Early", description: "Start networking while still in school. Attend events, connect on LinkedIn, and don't be afraid to reach out to professionals.", icon: "🤝" },
+                { tip: "Develop Soft Skills", description: "Communication, teamwork, and problem-solving are just as important as technical skills. Practice them daily.", icon: "💬" },
+                { tip: "Stay Current", description: "Industries evolve quickly. Take online courses, read industry publications, and stay updated on trends.", icon: "📚" },
+                { tip: "Create a Strong Online Presence", description: "Your LinkedIn profile and portfolio are often the first impression. Make them count.", icon: "🌐" },
+                { tip: "Seek Mentorship", description: "Find mentors who can guide your career journey. Their experience is invaluable.", icon: "🎯" },
+                { tip: "Embrace Challenges", description: "Don't shy away from difficult tasks. Growth happens outside your comfort zone.", icon: "💪" }
+              ].map((item, index) => (
+                <div key={index} className="flex gap-4 p-6 bg-white dark:bg-slate-800 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                  <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-cyan-500 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">
+                    {item.icon}
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">{item.tip}</h3>
+                    <p className="text-slate-600 dark:text-slate-400 text-sm">{item.description}</p>
+                  </div>
+                </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-12 sm:py-16">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
-              Ready to Start Your Career Journey?
-            </h2>
-            <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-              Join thousands of professionals who have launched successful careers with KIAAA's guidance and support.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/auth/sign-up">
-                <Button size="lg" className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white">
-                  Create Your Profile
-                </Button>
-              </Link>
-              <Link href="/opportunities">
-                <Button size="lg" variant="outline" className="px-8 py-3">
-                  Explore Opportunities
-                </Button>
-              </Link>
             </div>
           </div>
         </section>

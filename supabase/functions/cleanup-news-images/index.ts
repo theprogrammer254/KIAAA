@@ -59,8 +59,8 @@ Deno.serve(async (req) => {
     }
 
     // Extract file path from the featured_image URL
-    // URL format: https://[project].supabase.co/storage/v1/object/public/blog/featured-images/filename.jpg
-    const urlPattern = /\/blog\/(.+)$/
+    // URL format: https://[project].supabase.co/storage/v1/object/public/news/featured-images/filename.jpg
+    const urlPattern = /\/news\/(.+)$/
     const match = old_record.featured_image.match(urlPattern)
 
     if (!match) {
@@ -77,7 +77,7 @@ Deno.serve(async (req) => {
 
     // Delete the file from storage
     const { error: deleteError } = await supabaseClient.storage
-      .from('blog')
+      .from('news')
       .remove([filePath])
 
     if (deleteError) {
@@ -103,7 +103,7 @@ Deno.serve(async (req) => {
     })
 
   } catch (error) {
-    console.error('Error in cleanup-blog-images function:', error)
+    console.error('Error in cleanup-news-images function:', error)
     return new Response(JSON.stringify({
       error: 'Internal server error',
       details: error.message

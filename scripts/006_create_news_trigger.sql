@@ -37,7 +37,7 @@ BEGIN
   IF OLD.featured_image IS NOT NULL AND OLD.featured_image != '' THEN
     -- Construct the Edge Function URL
     -- This assumes the Edge Function is deployed at the standard Supabase URL
-    edge_function_url := 'https://' || split_part(current_setting('app.supabase_url', true), 'https://', 2) || '/functions/v1/cleanup-blog-images';
+    edge_function_url := 'https://' || split_part(current_setting('app.supabase_url', true), 'https://', 2) || '/functions/v1/cleanup-news-images';
 
     -- Prepare the webhook payload
     request_body := jsonb_build_object(
@@ -53,7 +53,7 @@ BEGIN
     -- For production, consider using pg_net extension or a proper webhook system
     BEGIN
       -- Log the cleanup attempt
-      RAISE NOTICE 'Attempting to cleanup blog image for deleted article: % (ID: %)', OLD.title, OLD.id;
+      RAISE NOTICE 'Attempting to cleanup news image for deleted article: % (ID: %)', OLD.title, OLD.id;
 
       -- For now, we'll just log the action since HTTP calls from triggers can be complex
       -- In production, you'd want to use pg_net or set up proper webhooks
@@ -61,7 +61,7 @@ BEGIN
 
     EXCEPTION WHEN OTHERS THEN
       -- Log the error but don't fail the deletion
-      RAISE NOTICE 'Failed to cleanup blog image for article %: %', OLD.id, SQLERRM;
+      RAISE NOTICE 'Failed to cleanup news image for article %: %', OLD.id, SQLERRM;
     END;
   END IF;
 

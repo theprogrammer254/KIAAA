@@ -102,7 +102,7 @@ export default function PendingApprovalPage() {
                   </div>
                   <div className="space-y-3">
                     <p className="text-sm text-muted-foreground">
-                      For assistance: <span className="font-semibold text-primary">support@kiaaa.org</span>
+                      For assistance: <span className="font-semibold text-primary">support@kiaa.org</span>
                     </p>
                     <Button onClick={handleLogout} variant="outline" size="lg" className="w-full">
                       Logout
@@ -223,7 +223,7 @@ export default function PendingApprovalPage() {
                   </div>
 
                   <p className="text-sm text-muted-foreground">
-                    Questions? Contact us at <span className="font-semibold text-primary">support@kiaaa.org</span>
+                    Questions? Contact us at <span className="font-semibold text-primary">support@kiaa.org</span>
                   </p>
                 </>
               )}

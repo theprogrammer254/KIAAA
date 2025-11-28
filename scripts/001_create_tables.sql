@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS public.news (
   excerpt TEXT,
   featured_image TEXT,
   author_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
-  category TEXT, -- 'news', 'blog', 'announcement'
+  category TEXT, -- 'news', 'announcement'
   published BOOLEAN DEFAULT FALSE,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()

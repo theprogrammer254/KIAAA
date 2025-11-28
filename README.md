@@ -2,7 +2,7 @@
 
 *Automatically synced with your [v0.app](https://v0.app) deployments*
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/daves-projects-2321a390/v0-kiaaa-web-system)
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/daves-projects-2321a390/v0-kiaa-web-system)
 [![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/projects/o7SzTRkXAcp)
 
 ## Overview
@@ -14,7 +14,7 @@ Any changes you make to your deployed app will be automatically pushed to this r
 
 Your project is live at:
 
-**[https://vercel.com/daves-projects-2321a390/v0-kiaaa-web-system](https://vercel.com/daves-projects-2321a390/v0-kiaaa-web-system)**
+**[https://vercel.com/daves-projects-2321a390/v0-kiaa-web-system](https://vercel.com/daves-projects-2321a390/v0-kiaa-web-system)**
 
 ## Build your app
 

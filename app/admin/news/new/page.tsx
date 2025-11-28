@@ -227,7 +227,7 @@ export default function AdminCreateNewsPage() {
                 Featured Image
               </Label>
               <FileUpload
-                bucket="blog"
+                bucket="news"
                 folder="featured-images"
                 onUploadComplete={handleImageUpload}
                 onUploadStart={handleImageUploadStart}
@@ -236,7 +236,7 @@ export default function AdminCreateNewsPage() {
                 className="w-full"
               />
               <p className="text-xs text-muted-foreground">
-                Upload a featured image for this article (optional) - will be stored in the blog bucket
+                Upload a featured image for this article (optional) - will be stored in the news bucket
               </p>
             </div>
           </CardContent>
