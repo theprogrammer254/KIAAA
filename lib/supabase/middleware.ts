@@ -36,6 +36,21 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url)
   }
 
+  // Verify admin role for /admin routes
+  if (user && request.nextUrl.pathname.startsWith("/admin")) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .single()
+
+    if (!profile || profile.role !== "admin") {
+      const url = request.nextUrl.clone()
+      url.pathname = "/dashboard"
+      return NextResponse.redirect(url)
+    }
+  }
+
   // Check approval status and onboarding for dashboard access
   if (user && request.nextUrl.pathname.startsWith("/dashboard")) {
     const { data: profile } = await supabase
@@ -43,6 +58,13 @@ export async function updateSession(request: NextRequest) {
       .select("approval_status, payment_status, role, onboarding_completed")
       .eq("id", user.id)
       .single()
+
+    // Redirect admins from dashboard to admin panel
+    if (profile && profile.role === "admin") {
+      const url = request.nextUrl.clone()
+      url.pathname = "/admin"
+      return NextResponse.redirect(url)
+    }
 
     if (profile && profile.role !== "admin") {
       // Redirect to payment if not paid

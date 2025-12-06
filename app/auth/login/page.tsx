@@ -58,32 +58,41 @@ export default function LoginPage() {
       if (error) throw error
       
       if (data.user) {
-        const { data: profile } = await supabase
+        const { data: profile, error: profileError } = await supabase
           .from("profiles")
           .select("role, approval_status, payment_status")
           .eq("id", data.user.id)
           .single()
         
+        if (profileError) {
+          console.error("Profile fetch error:", profileError)
+        }
+        
+        console.log("User profile:", profile) // Debug log
+        
         if (profile) {
+          // Admin redirect - use window.location for hard redirect to ensure clean navigation
           if (profile.role === "admin") {
-            router.push("/admin")
+            console.log("Admin detected, redirecting to /admin")
+            window.location.href = "/admin"
             return
           }
           
           if (profile.payment_status === "unpaid") {
-            router.push("/auth/payment")
+            window.location.href = "/auth/payment"
             return
-          } else if (profile.approval_status !== "approved") {
-            router.push("/auth/pending-approval")
+          }
+          
+          if (profile.approval_status !== "approved") {
+            window.location.href = "/auth/pending-approval"
             return
           }
         }
       }
       
-      router.push("/dashboard")
+      window.location.href = "/dashboard"
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : "An error occurred")
-    } finally {
       setIsLoading(false)
     }
   }
