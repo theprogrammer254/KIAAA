@@ -67,30 +67,32 @@ export async function updateSession(request: NextRequest) {
     }
 
     if (profile && profile.role !== "admin") {
-      // Redirect to payment if not paid
+      // New flow: Onboarding → Payment → Approval → Dashboard
+      
+      // First check onboarding
+      if (!profile.onboarding_completed) {
+        const url = request.nextUrl.clone()
+        url.pathname = "/auth/onboarding"
+        return NextResponse.redirect(url)
+      }
+
+      // Then check payment
       if (profile.payment_status === "unpaid") {
         const url = request.nextUrl.clone()
         url.pathname = "/auth/payment"
         return NextResponse.redirect(url)
       }
 
-      // Redirect to pending approval if not approved
-      if (profile.approval_status !== "approved" && profile.payment_status === "paid") {
+      // Finally check approval
+      if (profile.approval_status !== "approved") {
         const url = request.nextUrl.clone()
         url.pathname = "/auth/pending-approval"
-        return NextResponse.redirect(url)
-      }
-
-      // Redirect to onboarding if approved but not completed onboarding
-      if (profile.approval_status === "approved" && !profile.onboarding_completed) {
-        const url = request.nextUrl.clone()
-        url.pathname = "/auth/onboarding"
         return NextResponse.redirect(url)
       }
     }
   }
 
-  // Protect onboarding page - only approved users who haven't completed onboarding can access
+  // Protect onboarding page - users who haven't completed onboarding can access
   if (user && request.nextUrl.pathname.startsWith("/auth/onboarding")) {
     const { data: profile } = await supabase
       .from("profiles")
@@ -106,25 +108,59 @@ export async function updateSession(request: NextRequest) {
         return NextResponse.redirect(url)
       }
 
-      // Redirect to payment if not paid
-      if (profile.payment_status === "unpaid") {
-        const url = request.nextUrl.clone()
-        url.pathname = "/auth/payment"
-        return NextResponse.redirect(url)
-      }
-
-      // Redirect to pending approval if not approved
-      if (profile.approval_status !== "approved" && profile.payment_status === "paid") {
-        const url = request.nextUrl.clone()
-        url.pathname = "/auth/pending-approval"
-        return NextResponse.redirect(url)
-      }
-
-      // If already completed onboarding, redirect to dashboard
+      // If already completed onboarding, redirect to next step (payment or dashboard)
       if (profile.onboarding_completed) {
+        if (profile.payment_status === "unpaid") {
+          const url = request.nextUrl.clone()
+          url.pathname = "/auth/payment"
+          return NextResponse.redirect(url)
+        } else if (profile.approval_status !== "approved") {
+          const url = request.nextUrl.clone()
+          url.pathname = "/auth/pending-approval"
+          return NextResponse.redirect(url)
+        } else {
+          const url = request.nextUrl.clone()
+          url.pathname = "/dashboard"
+          return NextResponse.redirect(url)
+        }
+      }
+    }
+  }
+
+  // Protect payment page - only users who have completed onboarding but not paid can access
+  if (user && request.nextUrl.pathname.startsWith("/auth/payment")) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("approval_status, payment_status, role, onboarding_completed")
+      .eq("id", user.id)
+      .single()
+
+    if (profile) {
+      // Redirect admins to admin panel
+      if (profile.role === "admin") {
         const url = request.nextUrl.clone()
-        url.pathname = "/dashboard"
+        url.pathname = "/admin"
         return NextResponse.redirect(url)
+      }
+
+      // If onboarding not completed, redirect to onboarding first
+      if (!profile.onboarding_completed) {
+        const url = request.nextUrl.clone()
+        url.pathname = "/auth/onboarding"
+        return NextResponse.redirect(url)
+      }
+
+      // If already paid, redirect to next step
+      if (profile.payment_status === "paid") {
+        if (profile.approval_status !== "approved") {
+          const url = request.nextUrl.clone()
+          url.pathname = "/auth/pending-approval"
+          return NextResponse.redirect(url)
+        } else {
+          const url = request.nextUrl.clone()
+          url.pathname = "/dashboard"
+          return NextResponse.redirect(url)
+        }
       }
     }
   }

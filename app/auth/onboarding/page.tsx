@@ -182,19 +182,22 @@ export default function OnboardingPage() {
       if (profileData) {
         setProfile(profileData)
 
-        // Redirect if not approved yet
-        if (profileData.approval_status !== "approved") {
-          if (profileData.payment_status === "unpaid") {
-            router.push("/auth/payment")
-          } else {
-            router.push("/auth/pending-approval")
-          }
+        // Admins don't need onboarding
+        if (profileData.role === "admin") {
+          router.push("/admin")
           return
         }
 
         // Redirect if already completed onboarding
         if (profileData.onboarding_completed) {
-          router.push("/dashboard")
+          // Check next step in flow: payment or pending approval or dashboard
+          if (profileData.payment_status === "unpaid") {
+            router.push("/auth/payment")
+          } else if (profileData.approval_status !== "approved") {
+            router.push("/auth/pending-approval")
+          } else {
+            router.push("/dashboard")
+          }
           return
         }
 
@@ -347,7 +350,8 @@ export default function OnboardingPage() {
       return
     }
 
-    router.push("/dashboard")
+    // Redirect to payment page after completing onboarding
+    router.push("/auth/payment")
   }
 
   const addSkill = (skill: string) => {

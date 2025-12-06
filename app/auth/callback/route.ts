@@ -22,7 +22,7 @@ export async function GET(request: Request) {
       // Check if profile exists
       const { data: profile, error: profileError } = await supabase
         .from("profiles")
-        .select("approval_status, payment_status, role, full_name")
+        .select("approval_status, payment_status, role, full_name, onboarding_completed")
         .eq("id", user.id)
         .single()
       
@@ -41,26 +41,33 @@ export async function GET(request: Request) {
             full_name: fullName,
             avatar_url: user.user_metadata?.avatar_url || user.user_metadata?.picture,
             payment_status: "unpaid",
-            approval_status: "pending",
+            approval_status: "pending_payment",
             role: "member",
+            onboarding_completed: false,
           }, {
             onConflict: "id"
           })
         
-        // Redirect new users to payment
-        return NextResponse.redirect(new URL("/auth/payment", origin))
+        // New flow: Redirect new users to onboarding first
+        return NextResponse.redirect(new URL("/auth/onboarding", origin))
       }
       
       if (profile) {
-        // Redirect admins to admin panel
+        // Redirect admins to admin panel - admins bypass all checks
         if (profile.role === "admin") {
           return NextResponse.redirect(new URL("/admin", origin))
         }
         
-        // Redirect regular users based on status
+        // New flow: Onboarding → Payment → Approval → Dashboard
+        if (!profile.onboarding_completed) {
+          return NextResponse.redirect(new URL("/auth/onboarding", origin))
+        }
+        
         if (profile.payment_status === "unpaid") {
           return NextResponse.redirect(new URL("/auth/payment", origin))
-        } else if (profile.approval_status !== "approved") {
+        }
+        
+        if (profile.approval_status !== "approved") {
           return NextResponse.redirect(new URL("/auth/pending-approval", origin))
         }
       }

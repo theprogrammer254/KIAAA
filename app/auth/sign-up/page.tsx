@@ -72,7 +72,8 @@ export default function SignUpPage() {
       })
       if (error) throw error
 
-      router.push("/auth/payment")
+      // New flow: Redirect to onboarding first
+      router.push("/auth/onboarding")
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : "An error occurred")
     } finally {

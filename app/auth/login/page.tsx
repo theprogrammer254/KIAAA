@@ -60,7 +60,7 @@ export default function LoginPage() {
       if (data.user) {
         const { data: profile, error: profileError } = await supabase
           .from("profiles")
-          .select("role, approval_status, payment_status")
+          .select("role, approval_status, payment_status, onboarding_completed")
           .eq("id", data.user.id)
           .single()
         
@@ -71,18 +71,27 @@ export default function LoginPage() {
         console.log("User profile:", profile) // Debug log
         
         if (profile) {
-          // Admin redirect - use window.location for hard redirect to ensure clean navigation
+          // Admin redirect - admins bypass all checks
           if (profile.role === "admin") {
             console.log("Admin detected, redirecting to /admin")
             window.location.href = "/admin"
             return
           }
           
+          // New flow: Onboarding → Payment → Approval → Dashboard
+          // Check if onboarding is completed first
+          if (!profile.onboarding_completed) {
+            window.location.href = "/auth/onboarding"
+            return
+          }
+          
+          // Then check payment
           if (profile.payment_status === "unpaid") {
             window.location.href = "/auth/payment"
             return
           }
           
+          // Then check approval
           if (profile.approval_status !== "approved") {
             window.location.href = "/auth/pending-approval"
             return

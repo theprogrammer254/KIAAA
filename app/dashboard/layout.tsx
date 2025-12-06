@@ -20,22 +20,28 @@ export default async function DashboardLayout({
     .eq("id", user.id)
     .single()
 
-  // Redirect based on status
-  if (profile?.payment_status === "unpaid") {
-    redirect("/auth/payment")
-  }
-  if (profile?.approval_status === "pending_approval") {
-    redirect("/auth/pending-approval")
-  }
-  if (profile?.approval_status === "rejected") {
-    redirect("/auth/login?error=rejected")
-  }
+  // Admins go to admin panel
   if (profile?.role === "admin") {
     redirect("/admin")
   }
-  // Redirect to onboarding if not completed
-  if (profile?.approval_status === "approved" && !profile?.onboarding_completed) {
+
+  // New flow: Onboarding → Payment → Approval → Dashboard
+  // First check onboarding
+  if (!profile?.onboarding_completed) {
     redirect("/auth/onboarding")
+  }
+  
+  // Then check payment
+  if (profile?.payment_status === "unpaid") {
+    redirect("/auth/payment")
+  }
+  
+  // Then check approval
+  if (profile?.approval_status === "rejected") {
+    redirect("/auth/login?error=rejected")
+  }
+  if (profile?.approval_status !== "approved") {
+    redirect("/auth/pending-approval")
   }
 
   return (

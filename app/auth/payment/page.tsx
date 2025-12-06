@@ -28,7 +28,7 @@ export default function PaymentPage() {
 
       const { data: profileData, error } = await supabase
         .from("profiles")
-        .select("id, email, full_name, phone, payment_status, approval_status, payment_confirmed_at")
+        .select("id, email, full_name, phone, payment_status, approval_status, payment_confirmed_at, onboarding_completed, role")
         .eq("id", user.id)
         .single()
 
@@ -41,6 +41,18 @@ export default function PaymentPage() {
       if (profileData) {
         setProfile(profileData)
         setEditedName(profileData.full_name || "")
+        
+        // Admins don't need payment
+        if (profileData.role === "admin") {
+          router.push("/admin")
+          return
+        }
+
+        // Redirect to onboarding if not completed
+        if (!profileData.onboarding_completed) {
+          router.push("/auth/onboarding")
+          return
+        }
         
         // Redirect if already paid
         if (profileData.payment_status === "paid") {
@@ -150,22 +162,22 @@ export default function PaymentPage() {
                 <div className="space-y-4">
                   <div className="bg-white p-4 rounded-lg border-2 border-green-300">
                     <p className="text-sm text-muted-foreground mb-2 font-medium">Step 1: Go to M-Pesa Menu</p>
-                    <p className="text-lg font-semibold">Select "Lipa Na M-Pesa" → "Paybill"</p>
+                    <p className="text-lg font-semibold">Select "Lipa Na M-Pesa" → "Send Money"</p>
                   </div>
                   
                   <div className="flex justify-between items-center p-4 bg-white rounded-lg border-2 border-green-300">
-                    <span className="text-muted-foreground font-medium">Paybill Number:</span>
-                    <span className="font-bold font-mono text-2xl text-green-600">123456</span>
+                    <span className="text-muted-foreground font-medium">Phone Number:</span>
+                    <span className="font-bold font-mono text-2xl text-green-600">0757286215</span>
                   </div>
                   
                   <div className="flex justify-between items-center p-4 bg-white rounded-lg border-2 border-green-300">
-                    <span className="text-muted-foreground font-medium">Account Number:</span>
-                    <span className="font-bold font-mono text-xl text-green-600">KIAA{profile?.id?.slice(0, 6).toUpperCase()}</span>
+                    <span className="text-muted-foreground font-medium">Recipient Name:</span>
+                    <span className="font-bold text-xl text-green-600">Alex Orengo (Treasurer KIAA)</span>
                   </div>
                   
                   <div className="flex justify-between items-center p-4 bg-white rounded-lg border-2 border-green-300">
                     <span className="text-muted-foreground font-medium">Amount:</span>
-                    <span className="font-bold text-3xl text-green-600">KSH 1,000</span>
+                    <span className="font-bold text-3xl text-green-600">KSH 100</span>
                   </div>
 
                   <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
@@ -185,7 +197,7 @@ export default function PaymentPage() {
                     <ul className="text-sm space-y-2">
                       <li className="flex items-start gap-2">
                         <span className="text-green-600 font-bold">✓</span>
-                        <span>Complete the M-Pesa payment using the details above</span>
+                        <span>Send KSH 100 to <strong>0757286215 (Alex Orengo)</strong> via M-Pesa</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-green-600 font-bold">✓</span>
