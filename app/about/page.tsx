@@ -147,9 +147,11 @@ export default function AboutPage() {
                 
                 <div className="relative flex flex-col md:flex-row gap-8 items-center">
                   <div className="flex-shrink-0">
-                    <div className="w-40 h-40 bg-gradient-to-br from-emerald-400 to-cyan-400 rounded-3xl shadow-2xl flex items-center justify-center">
-                      <span className="text-6xl">👤</span>
-                    </div>
+                    <img
+                      src="/ceo.jpeg"
+                      alt="Policarp Orenda - Founder and Managing Director"
+                      className="w-40 h-40 rounded-3xl shadow-2xl object-cover"
+                    />
                   </div>
                   <div className="flex-1 text-center md:text-left">
                     <h3 className="text-2xl font-bold text-white mb-2">Policarp Orenda</h3>

@@ -71,9 +71,11 @@ export function DashboardSidebar({ user }: SidebarProps) {
         {/* Logo Area */}
         <div className="p-4 border-b border-slate-200 dark:border-slate-800">
           <Link href="/" className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center text-white font-bold">
-              K
-            </div>
+            <img
+              src="/logo.png"
+              alt="KIAA Logo"
+              className="w-10 h-10 rounded-xl"
+            />
             {!collapsed && (
               <span className="font-bold text-slate-900 dark:text-white">KIAA</span>
             )}

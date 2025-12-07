@@ -61,10 +61,11 @@ export function Navbar() {
         <div className="flex justify-between items-center h-14 sm:h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-emerald-500 to-cyan-500 rounded-lg sm:rounded-xl flex items-center justify-center shadow-md group-hover:shadow-lg group-hover:scale-110 transition-all duration-300 relative overflow-hidden">
-              <span className="text-white font-bold text-base sm:text-lg relative z-10">K</span>
-              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500 to-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            </div>
+            <img
+              src="/logo.png"
+              alt="KIAA Logo"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl shadow-md group-hover:shadow-lg group-hover:scale-110 transition-all duration-300"
+            />
             <span className="font-bold text-lg sm:text-xl text-slate-900 dark:text-white hidden sm:inline group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors duration-300">
               KIAA
             </span>
